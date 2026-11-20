@@ -54,6 +54,7 @@ body.es [data-es] { display: revert; }
 .loy > button.btn::after { content: "▾"; margin-left: 4px; }
 .loy > button.btn[aria-expanded=true]::after { content: "▴"; }
 .loy .panel { border: 1.5px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 10px; background: #fff; display: grid; gap: 16px; }
+.loy .panel:focus { outline: none; }
 .loy .panel[hidden], .loy [hidden] { display: none !important; }
 .loy .friendly { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink); }
 .loy .q { display: block; font-weight: 600; font-size: 16px; color: var(--ink); margin: 0 0 8px; padding: 0; }
@@ -65,7 +66,9 @@ body.es [data-es] { display: revert; }
 .loy fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .loy .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .loy #loyoptin { grid-template-columns: 1fr; }
-.loy #loyoptin label { text-align: left; }
+.loy #loyoptin label { text-align: left; display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.loy #loyoptin label::before { content: "☐"; font-size: 26px; line-height: 1; color: var(--navy); flex: none; }   /* a visible box: turns to a check when tapped (11-20) */
+.loy #loyoptin input:checked + label::before { content: "✓"; font-weight: 700; }
 .loy .chips legend, .loy .chips .err { grid-column: 1 / -1; }
 .loy .chips input:checked + label { border-color: var(--navy); background: var(--mist); color: var(--navy); font-weight: 600; box-shadow: inset 0 0 0 1px var(--navy); }
 .loy .chips input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -91,7 +94,7 @@ body.es [data-es] { display: revert; }
   <p class="sub" style="margin:6px 0 18px"><span data-en>Tell us what you'd buy. It takes 20 seconds.</span><span data-es>Cuéntanos qué te gustaría comprar. Toma 20 segundos.</span></p>
   <div class="loy" id="loy">
     <button class="btn ghost" type="button" id="loyopen" aria-expanded="false" aria-controls="loypanel"><span data-en>🎁 Loyalty Program</span><span data-es>🎁 Programa de lealtad</span></button>
-    <form class="panel" id="loypanel" hidden novalidate autocomplete="off">
+    <form class="panel" id="loypanel" tabindex="-1" hidden novalidate autocomplete="off">
       <p class="friendly"><span data-en>Pay with a card? Tell us who you are and we'll say thanks. Elias will look your entry over himself and confirm it before you're signed up, so it may take a little while. Best right after you buy something: Elias matches your entry to that purchase.</span><span data-es>¿Pagas con tarjeta? Dinos quién eres y te daremos las gracias. Elias revisará tu registro personalmente y lo confirmará antes de inscribirte, así que puede tardar un poco.</span></p>
       <div>
         <label class="q" for="loyname"><span data-en>Preferred name</span><span data-es>Nombre preferido</span> <span class="opt"><span data-en>(doesn't have to be official)</span><span data-es>(no tiene que ser oficial)</span></span></label>
@@ -126,7 +129,7 @@ body.es [data-es] { display: revert; }
       </div>
       <div class="chips" id="loyoptin">
         <input type="checkbox" id="loyoptbox" value="Yes, send me more">
-        <label for="loyoptbox"><span data-en>Text me more than my points: new products, machine restocks and other GFM news (optional)</span><span data-es>Envíame más que mis puntos: productos nuevos, reabastecimientos y otras noticias de GFM (opcional)</span></label>
+        <label for="loyoptbox"><span data-en>Also text me new products and deals</span><span data-es>También envíame textos de productos nuevos y ofertas</span></label>
       </div>
       <fieldset class="chips" id="loyrecent">
         <legend class="q"><span data-en>Just bought something here?</span><span data-es>¿Acabas de comprar algo aquí?</span> <span class="opt"><span data-en>(optional)</span><span data-es>(opcional)</span></span></legend>
@@ -147,7 +150,7 @@ body.es [data-es] { display: revert; }
       <a class="btn primary" href="https://g.page/r/Carqs9zpnYWQECE/review" target="_blank" rel="noopener" style="margin-bottom:0"><span data-en>⭐ Leave a Google review</span><span data-es>⭐ Deja una reseña en Google</span></a>
     </div>
   </div>
-  <a class="btn primary big" href="https://g.page/r/Carqs9zpnYWQECE/review" target="_blank" rel="noopener" style="display:flex;margin-bottom:12px"><span data-en>⭐ Leave a Google review</span><span data-es>⭐ Deja una reseña en Google</span></a>
+  <a class="btn primary big" id="review-top" href="https://g.page/r/Carqs9zpnYWQECE/review" target="_blank" rel="noopener" style="display:flex;margin-bottom:12px"><span data-en>⭐ Leave a Google review</span><span data-es>⭐ Deja una reseña en Google</span></a>
   <form class="ask" id="ask" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSeeZveoGx3q3Fksyh367MSqCNitjR4zLjzih0BcO07PlFBfcA/formResponse">
     <input type="hidden" name="entry.1648541527" id="machine" value="Machine 108">
     <fieldset class="kind stack">
@@ -192,7 +195,7 @@ body.es [data-es] { display: revert; }
     <p style="margin:0 0 14px" id="thanks-prob" hidden><span data-en>Thanks, we're on it.</span><span data-es>Gracias, ya nos encargamos.</span></p>
     <button class="btn ghost" type="button" id="thanks-loy" style="margin-bottom:10px"><span data-en>🎁 Earn points: join the Loyalty Program</span><span data-es>🎁 Gana puntos: únete al Programa de lealtad</span></button>
     <a class="btn primary" id="thanks-review" href="https://g.page/r/Carqs9zpnYWQECE/review" target="_blank" rel="noopener" style="margin-bottom:10px"><span data-en>⭐ Leave a Google review</span><span data-es>⭐ Deja una reseña en Google</span></a>
-    <a class="btn ghost" href="https://www.instagram.com/glassfrontmarkets/" target="_blank" rel="noopener" style="margin-bottom:10px"><span data-en>📸 Follow us on Instagram</span><span data-es>📸 Síguenos en Instagram</span></a>
+    
     <button class="btn ghost" type="button" id="again"><span data-en>Send another</span><span data-es>Enviar otro</span></button>
   </div>
   <div class="links stack">
@@ -201,6 +204,7 @@ body.es [data-es] { display: revert; }
     <a class="btn ghost" href="tel:+13033350805"><span data-en>📞 Call 303-335-0805</span><span data-es>📞 Llamar 303-335-0805</span></a>
     <a class="btn ghost" href="sms:+13033350805"><span data-en>💬 Text me</span><span data-es>💬 Mándame un mensaje</span></a>
     <a class="btn ghost" href="mailto:info@glassfrontmarkets.com"><span data-en>✉️ Email me</span><span data-es>✉️ Mándame un correo</span></a>
+    <a class="btn ghost" href="https://www.instagram.com/glassfrontmarkets/" target="_blank" rel="noopener"><span data-en>📸 Follow us on Instagram</span><span data-es>📸 Síguenos en Instagram</span></a>
   </div>
   <div class="rule"></div>
   <small>Locally Owned ◆ Tap or Cash ◆ Smart Restocking<br>GlassFront Markets · <a href="../../">glassfrontmarkets.com</a></small>
@@ -212,7 +216,7 @@ body.es [data-es] { display: revert; }
   function set(isEs) {
     document.body.classList.toggle("es", isEs); document.documentElement.lang = isEs ? "es" : "en";
     document.getElementById("es").classList.toggle("on", isEs); document.getElementById("en").classList.toggle("on", !isEs);
-    try { localStorage.setItem("gfm_lang", isEs ? "es" : "en"); } catch (e) {}
+    if (!/[?&]test=1(&|$)/.test(location.search)) { try { localStorage.setItem("gfm_lang", isEs ? "es" : "en"); } catch (e) {} }
   }
   document.getElementById("en").onclick = function () { set(false); };
   document.getElementById("es").onclick = function () { set(true); };
@@ -241,13 +245,14 @@ body.es [data-es] { display: revert; }
     var body = new URLSearchParams(new FormData(form));
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
-    fetch(form.action, { method: "POST", mode: "no-cors", body: body, signal: ctl ? ctl.signal : undefined })
+    (TESTMODE ? Promise.resolve() : fetch(form.action, { method: "POST", mode: "no-cors", body: body, signal: ctl ? ctl.signal : undefined }))
       .then(function () {
         var kk = form.querySelector('input[name="entry.733703616"]:checked'), prob = !!(kk && kk.value.indexOf("Problem") === 0);
         document.getElementById("thanks-req").hidden = prob; document.getElementById("thanks-prob").hidden = !prob;
         /* Elias 11-19 23:1x: every happy thank-you gets a next step, except a machine problem (no review ask, no points nudge). */
         document.getElementById("thanks-review").hidden = prob;
         document.getElementById("thanks-loy").hidden = prob || loyDone();
+        document.getElementById("loythanks").hidden = true;   /* thank-yous never stack */
         form.hidden = true; thanks.hidden = false; thanks.focus();
       })
       .catch(function () { bad.hidden = false; })
@@ -256,6 +261,7 @@ body.es [data-es] { display: revert; }
 
   /* v5 (11-19): Loyalty Program bar. Exactly 4 digits, never more; entry waits for Elias's Card Id check. */
   var LOYALTY_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSekFhEJcHED2ex-7IjYdUgV7VUyA5AVYMCfQlZhcb1g9b502A/formResponse", LOYALTY_FIELDS = {"name": "entry.1371217746", "last4": "entry.509868005", "card": "entry.2037776908", "machine": "entry.494524363", "recent": "entry.849647911", "phone": "entry.194155032", "optin": "entry.1249932599"}, LOYALTY_TEST = /[?&]loyaltytest=1/.test(location.search);
+  var TESTMODE = /[?&]test=1(&|$)/.test(location.search);   /* ?test=1: no form leaves the page, thank-you shows as if sent, nothing remembered */
   var loyBtn = document.getElementById("loyopen"), loyForm = document.getElementById("loypanel");
   var loy4 = document.getElementById("loy4"), loyName = document.getElementById("loyname");
   function loyDone() { try { return localStorage.getItem("gfm_loy") === "1"; } catch (e) { return false; } }
@@ -266,14 +272,23 @@ body.es [data-es] { display: revert; }
   };
   loyBtn.onclick = function () {
     var open = loyForm.hidden; loyForm.hidden = !open; loyBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) loyName.focus();
+    if (open) loyForm.focus();   /* the panel itself, never a text box: a box would pop the phone keyboard before anyone asked (Elias 11-20 01:1x) */
   };
+  /* When a customer taps a text box, keep it in view above the keyboard (Android Chrome and iOS Safari). */
+  function showBox(el) { try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { el.scrollIntoView(); } }
+  document.addEventListener("focusin", function (ev) {
+    var el = ev.target;
+    if (!el || !/^(INPUT|TEXTAREA)$/.test(el.tagName) || el.type === "radio" || el.type === "checkbox" || !el.form) return;
+    setTimeout(function () { showBox(el); }, 300);   /* the keyboard is still sliding up */
+    if (window.visualViewport) { var once = function () { window.visualViewport.removeEventListener("resize", once); if (document.activeElement === el) showBox(el); }; window.visualViewport.addEventListener("resize", once); }
+  });
   function only4(v) { return v.replace(/\D/g, "").slice(0, 4); }   /* digits only, 4 max */
   loy4.addEventListener("input", function () { var c = only4(loy4.value); if (c !== loy4.value) loy4.value = c; });
   loy4.addEventListener("paste", function (ev) { ev.preventDefault(); });   /* a pasted full card number is dropped whole, never trimmed to the wrong 4 */
   /* THE STUB: the one place that saves an entry. Where entries go is Elias's call (customer data). Until LOYALTY_ENDPOINT
      is set it saves NOTHING and says so; ?loyaltytest=1 pretends success for a local walk. Entry = name, last4, card, machine, lang. */
   function loyalty_save(entry) {
+    if (TESTMODE) return Promise.resolve();
     if (LOYALTY_ENDPOINT) {
       return fetch(LOYALTY_ENDPOINT, { method: "POST", mode: "no-cors", body: (function () { var F = LOYALTY_FIELDS, o = {}; o[F.name] = entry.name; o[F.last4] = entry.last4; o[F.card] = entry.card; o[F.machine] = entry.machine; o[F.recent] = entry.recent; o[F.phone] = entry.phone; if (entry.optin) o[F.optin] = entry.optin; return new URLSearchParams(o); })() });
     }
@@ -293,7 +308,7 @@ body.es [data-es] { display: revert; }
     var mach = document.getElementById("machine").value;
     var where = document.getElementById("where"); if (where && where.value.trim()) mach = "Business card: " + where.value.trim();
     loyalty_save({ name: name, last4: d, card: card.value, machine: mach, phone: phone, optin: (document.getElementById("loyoptbox").checked ? document.getElementById("loyoptbox").value : ""), recent: (loyForm.querySelector('input[name="loyrecent"]:checked') || { value: "" }).value, lang: document.body.classList.contains("es") ? "es" : "en" })
-      .then(function () { try { localStorage.setItem("gfm_loy", "1"); } catch (e) {} loyForm.hidden = true; var t = document.getElementById("loythanks"); t.hidden = false; t.focus(); loyBtn.hidden = true; })
+      .then(function () { if (!TESTMODE) { try { localStorage.setItem("gfm_loy", "1"); } catch (e) {} } thanks.hidden = true; loyForm.hidden = true; var t = document.getElementById("loythanks"); t.hidden = false; t.focus(); loyBtn.hidden = true; document.getElementById("review-top").style.display = "none"; })
       .catch(function () { document.getElementById("loybad").hidden = false; })
       .then(function () { b.disabled = false; });
   });
