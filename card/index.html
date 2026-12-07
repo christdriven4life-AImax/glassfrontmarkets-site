@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title>Elias · GlassFront Markets · Take Charge · Two Miles Studio</title>
-<meta name="description" content="Elias: GlassFront Markets, Take Charge and Two Miles Studio. Call, text, email, ask for a snack, save my contact.">
+<meta name="description" content="Elias: GlassFront Markets, Take Charge and Two Miles Studio. Call, text, request a machine, save my contact.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GlassFront Markets">
 <meta property="og:title" content="Elias · GlassFront Markets · Take Charge · Two Miles Studio">
-<meta property="og:description" content="Save my contact, call, text or email. Three businesses, one card.">
+<meta property="og:description" content="Save my contact, call, text or request a machine. Three businesses, one card.">
 <meta property="og:url" content="https://glassfrontmarkets.com/card/">
 <meta property="og:image" content="https://glassfrontmarkets.com/card/card_front.jpg?v=20261016">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
   color-scheme: only light;
   --navy: #005d9e; --navy-deep: #0a2f57; --sky: #008eff; --mist: #f2f8fe; --line: #d9e6f2;
   --ink: #101010; --muted: #55606e;
-  --amber: #f0a500; --tc-dim: #4a4f57;
+  --amber: #f0a500; --tc-green: #178a3a; --tc-dim: #4a4f57;
   --st-ink: #0B0C11; --st-panel: #14151D; --st-line: #2C2F40; --st-text: #F3F2EE; --st-mute: #A9ACBB; --st-glow: #A294FF;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
@@ -41,7 +41,9 @@ a { color: inherit; }
 .who { text-align: center; margin: 0 0 16px; }
 .who h1 { font: italic 700 34px/1.1 var(--serif); margin: 0; color: var(--navy-deep); }
 .who p { margin: 6px 0 0; color: var(--muted); font-size: 14px; letter-spacing: .5px; }
-.who .three { font-weight: 600; color: var(--ink); letter-spacing: 0; }
+.who p.role { margin-top: 0; line-height: 1.2; }
+.who p.role::after { content: ""; display: block; width: 72px; height: 1.5px; background: var(--sky); margin: 9px auto 0; }
+.who .three { margin-top: 10px; font-weight: 600; color: var(--ink); letter-spacing: 0; }
 
 .flip { all: unset; display: block; container-type: inline-size; width: 100%; aspect-ratio: 7 / 4; perspective: 1200px; cursor: pointer; position: relative; -webkit-tap-highlight-color: transparent; }
 .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .6s ease; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,40,80,.22); display: flex; flex-direction: column; text-align: left; }
@@ -90,22 +92,32 @@ a { color: inherit; }
 .btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 10px 8px; border-radius: 10px; font: 600 14.5px/1.2 var(--sans); text-decoration: none; text-align: center; }
 .btn.wide { grid-column: 1 / -1; }
 
-.gfm { background: #fff; border: 1.5px solid var(--line); }
+.gfm { background: #fff; border: 2px solid var(--navy); }
 .gfm h2 { font: italic 700 22px/1.2 var(--serif); color: var(--navy); }
+.gfm > h2 { display: flex; align-items: center; gap: 10px; }
+.gmark { width: 30px; height: 30px; flex: none; border-radius: 7px; display: block; }
+.gfm .gfmfoot { margin: 18px 0 0; padding-top: 12px; border-top: 1.5px solid var(--line); text-align: center; color: var(--muted); font-size: 12.5px; }
 .gfm .line { color: var(--muted); }
 .gfm .btn { background: var(--mist); color: var(--navy); border: 1.5px solid var(--line); }
 .gfm .btn.go { background: var(--navy); color: #fff; border-color: var(--navy); }
 
 .tc { background: #fff; color: var(--ink); border: 1.5px solid var(--amber); }
-.tc h2 { font: 800 20px/1.2 var(--mont); letter-spacing: .08em; }
-.tc h2 sup { font-size: .45em; font-weight: 700; letter-spacing: 0; color: var(--ink); }
+.tc h2 { font: 800 20px/1.2 var(--mont); letter-spacing: .08em; color: var(--ink); display: flex; align-items: center; gap: .3em; white-space: nowrap; }
+.tc h2 .bolt { width: .8em; height: 1em; flex: none; fill: var(--amber); stroke: var(--amber); stroke-width: 1.5; stroke-linejoin: round; margin: 0 .05em; }
+.tc h2 sup { font-size: .45em; font-weight: 700; letter-spacing: 0; color: var(--ink); align-self: flex-start; margin-left: -.2em; }
 .tc .line { color: var(--tc-dim); }
 .tc .line b { font: italic 400 16px/1.3 var(--serif); color: var(--ink); }
 .tc .btn { background: var(--amber); color: var(--ink); }
 .tc .ph { color: var(--tc-dim); border-color: var(--amber); }
+.tc .area { margin: 0; display: inline-flex; flex-direction: column; align-items: center; gap: 5px; cursor: default; }
+.tc .soon { font: 700 11px/1 var(--mont); letter-spacing: .08em; text-transform: uppercase; background: var(--amber); color: var(--ink); padding: 6px 9px; border-radius: 999px; white-space: nowrap; }
+.tc .beyond { font: 600 10px/1 var(--mont); letter-spacing: .16em; text-transform: uppercase; color: var(--tc-dim); white-space: nowrap; }
+.tc .row + .area { display: flex; margin: 16px 0 0; padding-top: 12px; border-top: 1.5px solid var(--line); }
+.tc .row { grid-template-columns: 1fr; }
+.tc .btn.alt { background: #fff; color: var(--ink); border: 1.5px solid var(--amber); }
 
-.st { background: var(--st-panel); color: var(--st-text); border: 1px solid var(--st-line); }
-.st h2 { font-weight: 800; }
+.st { background: var(--st-panel); color: var(--st-text); border: 1.5px solid var(--st-glow); box-shadow: 0 0 0 1px rgba(109,92,240,.55), 0 0 10px rgba(109,92,240,.8), 0 0 26px rgba(109,92,240,.45), inset 0 0 14px rgba(109,92,240,.3); }
+.st h2 { font-weight: 800; color: var(--st-glow); display: flex; align-items: baseline; gap: 10px; }
 .st .line { color: var(--st-mute); }
 .st .btn { background: transparent; color: var(--st-glow); border: 1.5px solid var(--st-glow); }
 .st .btn.go { background: var(--st-glow); color: var(--st-ink); }
@@ -144,6 +156,9 @@ body.es [data-es] { display: revert; }
 .ask input[type=radio] { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .kind label { cursor: pointer; width: 100%; }
 .kind input:checked + label { background: var(--navy); color: #fff; }
+#gfmask .kind input:checked + label { background: var(--navy); color: #fff; }
+#gfmask .kind label { text-align: center; }
+#gfmask .kind label.big { padding: 18px 10px !important; }
 .kind input:focus-visible + label, .chips input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
 .more { display: grid; gap: 18px; margin: 4px 0 18px; }
 .more[hidden], .ask [hidden], #thanks [hidden] { display: none !important; }
@@ -198,40 +213,74 @@ body.es [data-es] { display: revert; }
 
 .who .three { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; }
 .who .three span { white-space: nowrap; }
+.who .three .n-gfm { color: var(--navy); }
+.who .three .n-tc { color: var(--ink); }
+.who .three .n-tc .bolt { display: inline-block; width: .62em; height: .8em; vertical-align: -.08em; fill: var(--amber); stroke: var(--amber); stroke-width: 1.5; stroke-linejoin: round; }
+.who .three .n-st { color: #604EEF; }
 .plate .flip { margin: 2px 0 0; }
 .plate .hint { margin: 10px 0 14px; }
 .plate .flip + .hint { margin-bottom: 14px; }
 .imgcard .face { display: block; padding: 0; background: #fff; }
 .imgcard .face img { display: block; width: 100%; height: 100%; }
 .tcflip .front { padding: 0; background: #fff; display: block; }
-.tcflip .front svg { display: block; width: 100%; height: 100%; }
-.ph2 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.soon { font: 700 11px/1 var(--mont); letter-spacing: .08em; text-transform: uppercase; background: var(--amber); color: var(--ink); padding: 6px 9px; border-radius: 999px; white-space: nowrap; }
-.tcflip .rear { background: #101010; color: #fff; display: block; }
+.tcflip .front img { display: block; width: 100%; height: 100%; }
+.ph2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; }
+.ph2 + .line { margin-top: 8px; }
+.tcflip .rear { background: #fff; color: var(--ink); display: block; border: 1.5px solid var(--amber); }
 .tcb { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 100%; padding: 5% 5% 4%; text-align: center; }
-.tcb-top { font: 800 clamp(11px, 4.6cqw, 17px)/1 var(--mont); letter-spacing: .16em; color: var(--amber); }
+.tcb-top { font: 800 clamp(11px, 4.6cqw, 17px)/1 var(--mont); letter-spacing: .16em; color: var(--ink); display: inline-flex; align-items: center; gap: .3em; }
+.tcb-top .bolt { width: .8em; height: 1em; flex: none; fill: var(--amber); stroke: var(--amber); stroke-width: 1.5; stroke-linejoin: round; }
 .tcb-top sup { font-size: .5em; letter-spacing: 0; }
-.tcb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5cqw; width: 100%; }
-.tcb-cell { border: 1px solid #3a3a3a; border-radius: 8px; padding: 3cqw 1cqw; display: flex; flex-direction: column; gap: 4px; }
-.tcb-cell b { font: 800 clamp(15px, 6.2cqw, 24px)/1 var(--mont); color: #fff; }
+.tcb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5cqw; width: 100%; }
+.tcb-cell { border: 1px solid #d9d9d9; border-radius: 8px; padding: 3cqw 1cqw; display: flex; flex-direction: column; gap: 4px; }
+.tcb-cell b { font: 800 clamp(15px, 6.2cqw, 24px)/1 var(--mont); color: var(--ink); }
 .tcb-cell b small { font-size: .5em; font-weight: 700; margin-left: 2px; }
-.tcb-cell i { font: 500 clamp(8.5px, 2.9cqw, 11.5px)/1.2 var(--mont); font-style: normal; color: #cfcfcf; }
+.tcb-cell i { font: 500 clamp(8.5px, 2.9cqw, 11.5px)/1.2 var(--mont); font-style: normal; color: var(--tc-dim); }
 .tcb-cell.hot { background: var(--amber); border-color: var(--amber); }
 .tcb-cell.hot b, .tcb-cell.hot i { color: var(--ink); }
-.tcb-bat { position: relative; width: 46%; height: 9cqw; max-height: 34px; border: 2px solid var(--amber); border-radius: 6px; overflow: hidden; }
-.tcb-bat::after { content: ""; position: absolute; right: -5px; top: 30%; width: 3px; height: 40%; background: var(--amber); }
-.tcb-fill { position: absolute; inset: 2px; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--amber) 0 12%, transparent 12% 15%); transform-origin: left; animation: tcfill 2.4s ease-in-out infinite alternate; }
-.tcb-bat svg { position: absolute; left: 50%; top: 50%; width: 70%; height: 70%; transform: translate(-50%, -50%); fill: #101010; stroke: #fff; stroke-width: 1.2; stroke-linejoin: round; }
+.tcb-bat { position: relative; width: 46%; height: 9cqw; max-height: 34px; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.tcb-bat::after { content: ""; position: absolute; right: -5px; top: 30%; width: 3px; height: 40%; background: var(--ink); }
+.tcb-fill { position: absolute; inset: 2px; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--tc-green) 0 12%, transparent 12% 15%); transform-origin: left; animation: tcfill 2.4s ease-in-out infinite alternate; }
+.tcb-bat svg { position: absolute; left: 50%; top: 50%; width: 70%; height: 70%; transform: translate(-50%, -50%); fill: var(--amber); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
 @keyframes tcfill { from { transform: scaleX(.25); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .tcb-fill { animation: none; } }
-.tcb-foot { font: italic 400 clamp(11px, 3.8cqw, 15px)/1.2 var(--serif); color: #fff; }
-.stcard { position: relative; container-type: inline-size; aspect-ratio: 7 / 4; border-radius: 12px; background: radial-gradient(120% 90% at 85% 0%, #2a2552 0%, var(--st-ink) 60%); border: 1px solid var(--st-glow); box-shadow: 0 0 22px rgba(162,148,255,.25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 14% 6% 6%; margin: 2px 0 14px; }
-.st-bar { position: absolute; top: 0; left: 0; right: 0; height: 11%; display: flex; align-items: center; gap: 5px; padding: 0 5%; border-bottom: 1px solid var(--st-line); }
-.st-bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--st-glow); opacity: .7; }
-.st-name { font: 800 clamp(20px, 9cqw, 34px)/1.1 var(--mont); color: #fff; letter-spacing: -.01em; }
-.st-sub { font: 500 clamp(10.5px, 3.4cqw, 14px)/1.35 var(--mont); color: var(--st-mute); }
-.st-url { margin-top: 6px; font: 700 clamp(11px, 3.6cqw, 15px)/1 var(--mont); color: var(--st-glow); letter-spacing: .04em; }
+.tcb-foot { font: italic 400 clamp(11px, 3.8cqw, 15px)/1.2 var(--serif); color: var(--ink); }
+.stcard { position: relative; container-type: inline-size; aspect-ratio: 7 / 4; border-radius: 12px; overflow: hidden; background: var(--st-ink); border: 1.5px solid var(--st-glow); box-shadow: 0 0 0 1px rgba(109,92,240,.7), 0 0 14px 2px rgba(109,92,240,.9), 0 0 30px 4px rgba(109,92,240,.55), inset 0 0 24px rgba(109,92,240,.4); display: flex; flex-direction: column; text-align: left; text-decoration: none; color: var(--st-text); margin: 2px 0 14px; }
+.stcard::before { content: ""; position: absolute; right: -18%; top: -38%; width: 85%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(130,110,255,.55), rgba(130,110,255,0) 70%); pointer-events: none; }
+.stcard:hover { border-color: #B5AAFF; }
+.stcard:focus-visible { outline: 3px solid var(--st-glow); outline-offset: 3px; }
+.st-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2.4cqw 3.6cqw; border-bottom: 1px solid var(--st-line); background: var(--st-ink); }
+.st-brand { display: inline-flex; align-items: baseline; gap: .55em; font: 800 clamp(10.5px, 3.7cqw, 15px)/1 var(--mont); letter-spacing: -.01em; color: var(--st-text); white-space: nowrap; }
+.st-url { min-width: 0; padding: .35em .8em; border-radius: 6px; background: var(--st-panel); border: 1px solid var(--st-line); font: 600 clamp(9px, 2.9cqw, 12px)/1 var(--mont); color: var(--st-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-hero { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2.2cqw; padding: 3cqw 5cqw 3.6cqw; }
+.st-h1 { font: 800 clamp(17px, 7.4cqw, 32px)/1 var(--mont); letter-spacing: -.035em; color: #fff; }
+.st-sub { font: 500 clamp(11px, 3.75cqw, 13px)/1.3 var(--mont); color: var(--st-mute); max-width: 40ch; }
+.st-go { display: flex; align-items: center; gap: 4cqw; margin-top: .6cqw; }
+.st-btn { flex: none; display: inline-flex; align-items: center; padding: .6em 1.15em; border-radius: 999px; background: var(--st-glow); color: var(--st-ink); font: 800 clamp(9.5px, 3.1cqw, 13px)/1 var(--mont); letter-spacing: -.01em; box-shadow: 0 0 20px -6px #6D5CF0; white-space: nowrap; }
+.st-road { position: relative; flex: 1; height: 6cqw; max-height: 26px; }
+.st-road::before { content: ""; position: absolute; left: 0; right: 0; top: 48%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--st-line), #6D5CF0 55%, var(--st-glow)); }
+.st-road i { position: absolute; bottom: 0; width: 3px; border-radius: 2px; background: var(--st-glow); }
+.st-road i:first-child { left: 42%; height: 55%; }
+.st-road i:last-child { right: 0; height: 100%; box-shadow: 0 0 12px var(--st-glow); }
+@container (max-width: 250px) { .st-sub { display: none !important; } }
+.st .line.st-make-h { margin-bottom: 4px; }
+.st-make { list-style: none; margin: 0 0 14px; padding: 0; color: var(--st-mute); font-size: 14px; line-height: 1.35; }
+.st-make li { position: relative; padding-left: 14px; margin: 2px 0; }
+.st-make li::before { content: ""; position: absolute; left: 2px; top: .4em; width: 3px; height: .73em; border-radius: 2px; background: var(--st-glow); }
+.stcard.care { aspect-ratio: auto; }
+.st-care { display: flex; align-items: center; gap: .3em; }
+.st-care .st-sig { width: 1.3em; height: .65em; flex: none; fill: none; stroke: var(--st-glow); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 4px var(--st-glow)); }
+.st-say { font: 700 clamp(11px, 3.9cqw, 15px)/1.2 var(--mont); color: var(--st-glow); margin-top: -1cqw; }
+.st .hint { color: var(--st-mute); margin: 8px 0 0; }
 .plate.st { margin-top: 14px; }
+.ticks { --h: .73em; display: inline-flex; align-items: flex-end; gap: calc(var(--h) * .2); height: var(--h); flex: none; } /* bars = cap height, bottom on the wordmark's baseline (tower_logo_align, 12-06) */
+.ticks i { width: calc(var(--h) * .28); background: var(--st-glow); border-radius: 2px; display: block; }
+.ticks i:first-child { height: 57.5%; }
+.ticks i:last-child { height: 100%; box-shadow: 0 0 calc(var(--h) * .6) var(--st-glow); }
+.wrap { padding-bottom: 84px; }
+.totop { position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 5; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); font: 700 13px/1 var(--sans); box-shadow: 0 4px 14px rgba(0,40,80,.22); cursor: pointer; display: none; align-items: center; gap: 6px; }
+.totop.show { display: inline-flex; }
+.totop:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 </style>
 <noscript><style>#gfmask .more { display: grid !important; }</style></noscript>
 </head>
@@ -241,8 +290,8 @@ body.es [data-es] { display: revert; }
 
   <header class="who">
     <h1>Elias</h1>
-    <p><span data-en>Owner</span><span data-es>Dueño</span></p>
-    <p class="three"><span>GlassFront Markets</span><span>Take Charge</span><span>Two Miles Studio</span></p>
+    <p class="role"><span data-en>Owner</span><span data-es>Dueño</span></p>
+    <p class="three"><span class="n-gfm">GlassFront Markets</span><span class="n-tc">Take <svg class="bolt" viewBox="3 2 18 20" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Charge</span><span class="n-st">Two Miles Studio</span></p>
   </header>
 
 
@@ -250,175 +299,77 @@ body.es [data-es] { display: revert; }
     <a class="tap main" href="elias.vcf">👤 <span data-en>Save my contact</span><span data-es>Guardar mi contacto</span><small><span data-en>all three businesses</span><span data-es>los tres negocios</span></small></a>
     <a class="tap" href="tel:+13033350805">📞 <span data-en>Call</span><span data-es>Llamar</span><small>303-335-0805</small></a>
     <a class="tap" href="sms:+13033350805">💬 <span data-en>Text me</span><span data-es>Mándame un mensaje</span><small>303-335-0805</small></a>
-    <a class="tap" href="mailto:info@glassfrontmarkets.com">✉️ <span data-en>Email me</span><span data-es>Mándame un correo</span><small class="mail">info@<wbr>glassfrontmarkets.com</small></a>
+    <a class="tap" id="share" href="sms:?&amp;body=Elias%3A%20GlassFront%20Markets%2C%20Take%20Charge%20and%20Two%20Miles%20Studio%2C%20one%20card%3A%20https%3A%2F%2Fglassfrontmarkets.com%2Fcard%2F">📤 <span data-en>Share this card</span><span data-es>Comparte esta tarjeta</span><small><span data-en>send it to a friend</span><span data-es>mándala a un amigo</span></small></a>
   </nav>
-  <p class="save-note"><span data-en>On an Android phone, open the saved file and choose Contacts.</span><span data-es>En un teléfono Android, abre el archivo guardado y elige Contactos.</span></p>
+  <p class="save-note"><span data-en>On an Android phone, open the saved file and choose Contacts.</span><span data-es>En un celular Android, abre el archivo guardado y elige Contactos.</span></p>
 
   <section class="plate gfm" id="gfm" aria-labelledby="h-gfm">
-    <h2 id="h-gfm">GlassFront Markets</h2>
+    <h2 id="h-gfm"><img class="gmark" src="../assets/favicon.svg" alt="" width="30" height="30">GlassFront Markets</h2>
     <p class="line"><span data-en>Vending. You provide the space. We handle the rest.</span><span data-es>Máquinas expendedoras. Tú pones el espacio. Nosotros nos encargamos del resto.</span></p>
-    <button class="flip imgcard" type="button" aria-pressed="false" data-a-en="Business card, GlassFront Markets front. Tap to see the back." data-a-es="Tarjeta, frente de GlassFront Markets. Toca para ver el reverso." data-b-en="Business card, GlassFront Markets back. Tap to see the front." data-b-es="Tarjeta, reverso de GlassFront Markets. Toca para ver el frente." aria-label="Business card, GlassFront Markets front. Tap to see the back.">
+    <button class="flip imgcard" type="button" aria-pressed="false" data-a-en="Business card, GlassFront Markets front. Tap to see the back." data-a-es="Tarjeta de presentación de GlassFront Markets, frente. Toca para ver el reverso." data-b-en="Business card, GlassFront Markets back. Tap to see the front." data-b-es="Tarjeta de presentación de GlassFront Markets, reverso. Toca para ver el frente." aria-label="Business card, GlassFront Markets front. Tap to see the back.">
       <span class="face front" aria-hidden="true"><img src="card_front.webp?v=20261016" alt="Business card front: GlassFront Markets, Elias, Owner"></span>
       <span class="face rear" aria-hidden="true"><img src="card_back.webp" alt="Business card back: You provide the space. We handle the rest."></span>
     </button>
     <p class="hint"><span data-en>Tap the card to flip it</span><span data-es>Toca la tarjeta para voltearla</span></p>
     <div class="row">
-      <a class="btn go" href="../">🌐 <span data-en>See what we do</span><span data-es>Lo que hacemos</span></a>
-      <a class="btn" href="https://www.instagram.com/glassfrontmarkets/" target="_blank" rel="noopener">📸 Instagram</a>
+      <a class="btn wide" href="../" target="_blank" rel="noopener">🌐 <span data-en>See what we do</span><span data-es>Lo que hacemos</span></a>
     </div>
-  </section>
 
-  <section id="gfmask" aria-labelledby="h-ask">
-    <h2 class="asktitle" id="h-ask"><span data-en>Ideas, help and loyalty</span><span data-es>Ideas, ayuda y lealtad</span></h2>
-  <div class="loy" id="loy">
-    <button class="abtn ghost" type="button" id="loyopen" aria-expanded="false" aria-controls="loypanel"><span data-en>🎁 Loyalty Program</span><span data-es>🎁 Programa de lealtad</span></button>
-    <form class="panel" id="loypanel" tabindex="-1" hidden novalidate autocomplete="off">
-      <p class="friendly"><span data-en>Pay with a card? Tell us who you are and we'll say thanks. Elias will look your entry over himself and confirm it before you're signed up, so it may take a little while. Best right after you buy something: Elias matches your entry to that purchase.</span><span data-es>¿Pagas con tarjeta? Dinos quién eres y te daremos las gracias. Elias revisará tu registro personalmente y lo confirmará antes de inscribirte, así que puede tardar un poco. Es mejor justo después de comprar algo: Elias relaciona tu registro con esa compra.</span></p>
-      <div>
-        <label class="q" for="loyname"><span data-en>Name or nickname</span><span data-es>Nombre o apodo</span> <span class="opt"><span data-en>(doesn't have to be official)</span><span data-es>(no tiene que ser oficial)</span></span></label>
-        <input type="text" id="loyname" maxlength="40" autocomplete="off" autocapitalize="words">
-        <p class="err" id="loyname-err" hidden role="alert"><span data-en>Please add a name.</span><span data-es>Escribe un nombre.</span></p>
-      </div>
-      <div>
-        <label class="q" for="loy4"><span data-en>Last 4 digits of your card</span><span data-es>Últimos 4 dígitos de tu tarjeta</span></label>
-        <input type="text" class="last4" id="loy4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-describedby="loy4-hint">
-        <p class="hint2" id="loy4-hint"><span data-en>Only the last 4. Never type your whole card number.</span><span data-es>Solo los últimos 4. Nunca escribas el número completo.</span></p>
-        <p class="err" id="loy4-err" hidden role="alert"><span data-en>Please type exactly 4 digits.</span><span data-es>Escribe exactamente 4 dígitos.</span></p>
-      </div>
-      <fieldset class="chips" id="loycards">
-        <legend class="q"><span data-en>Card type</span><span data-es>Tipo de tarjeta</span></legend>
-        <input type="radio" id="lc0" name="loycard" value="Visa">
-        <label for="lc0"><span data-en>Visa</span><span data-es>Visa</span></label>
-        <input type="radio" id="lc1" name="loycard" value="Mastercard">
-        <label for="lc1"><span data-en>Mastercard</span><span data-es>Mastercard</span></label>
-        <input type="radio" id="lc2" name="loycard" value="Amex">
-        <label for="lc2"><span data-en>Amex</span><span data-es>Amex</span></label>
-        <input type="radio" id="lc3" name="loycard" value="Discover">
-        <label for="lc3"><span data-en>Discover</span><span data-es>Discover</span></label>
-        <input type="radio" id="lc4" name="loycard" value="Other">
-        <label for="lc4"><span data-en>Other</span><span data-es>Otra</span></label>
-        <p class="err" id="loycard-err" hidden role="alert"><span data-en>Please pick a card type.</span><span data-es>Elige un tipo de tarjeta.</span></p>
-      </fieldset>
-      <div>
-        <label class="q" for="loyphone"><span data-en>Phone number</span><span data-es>Número de teléfono</span> <span class="opt"><span data-en>(for your points updates)</span><span data-es>(para tus avisos de puntos)</span></span></label>
-        <input type="tel" id="loyphone" inputmode="tel" autocomplete="tel" aria-describedby="loyphone-hint">
-        <p class="hint2" id="loyphone-hint"><span data-en>We only text you about your points unless you opt in below.</span><span data-es>Solo te enviamos textos de tus puntos, a menos que aceptes abajo.</span></p>
-        <p class="err" id="loyphone-err" hidden role="alert"><span data-en>Please add a phone number (10 digits).</span><span data-es>Escribe un número de teléfono (10 dígitos).</span></p>
-      </div>
-      <div class="chips" id="loyoptin">
-        <input type="checkbox" id="loyoptbox" value="Yes, send me more">
-        <label for="loyoptbox"><span data-en>Also text me new products and deals</span><span data-es>También envíame textos de productos nuevos y ofertas</span></label>
-      </div>
-      <fieldset class="chips" id="loyrecent">
-        <legend class="q"><span data-en>Just bought something here?</span><span data-es>¿Acabas de comprar algo aquí?</span> <span class="opt"><span data-en>(optional)</span><span data-es>(opcional)</span></span></legend>
-        <input type="radio" id="lr0" name="loyrecent" value="Just now">
-        <label for="lr0"><span data-en>Just now</span><span data-es>Ahora mismo</span></label>
-        <input type="radio" id="lr1" name="loyrecent" value="Earlier today">
-        <label for="lr1"><span data-en>Earlier today</span><span data-es>Hoy más temprano</span></label>
-        <input type="radio" id="lr2" name="loyrecent" value="Not today">
-        <label for="lr2"><span data-en>Not today</span><span data-es>Hoy no</span></label>
-      </fieldset>
-      <div class="note bad" id="loybad" hidden role="alert"><span data-en>That didn't save. Please try again, or call 303-335-0805.</span><span data-es>No se guardó. Inténtalo otra vez o llama al 303-335-0805.</span></div>
-      <button class="abtn primary big" type="submit" id="loysend"><span data-en>Send to Elias</span><span data-es>Enviar a Elias</span></button>
-    </form>
-    <div class="note ok" id="loythanks" hidden role="status" tabindex="-1">
-      <h2><span data-en>Got it, thank you!</span><span data-es>¡Listo, gracias!</span></h2>
-      <p style="margin:0 0 14px"><span data-en>Elias will confirm your entry. You're not signed up until he does.</span><span data-es>Elias confirmará tu registro. No estás inscrito hasta que lo haga.</span></p>
-      <p style="margin:0 0 10px"><span data-en>While you're here:</span><span data-es>Ya que estás aquí:</span></p>
-      <a class="abtn primary" href="https://g.page/r/Carqs9zpnYWQECE/review" target="_blank" rel="noopener" style="margin-bottom:0"><span data-en>⭐ Leave a Google review</span><span data-es>⭐ Deja una reseña en Google</span></a>
+  <div id="gfmask">
+    <div class="stack">
+      <a class="abtn primary big" id="reqbtn" href="../?from=card#request" target="_blank" rel="noopener"><span data-en>📍 Request a machine</span><span data-es>📍 Pide una máquina</span></a>
+      <a class="abtn ghost big" id="insta" href="https://www.instagram.com/glassfrontmarkets/" target="_blank" rel="noopener"><span data-en>📸 Follow us on Instagram</span><span data-es>📸 Síguenos en Instagram</span></a>
+      <a class="abtn ghost big" id="review-top" href="https://g.page/r/Carqs9zpnYWQECE/review" target="_blank" rel="noopener"><span data-en>⭐ Leave a Google review</span><span data-es>⭐ Deja una reseña en Google</span></a>
     </div>
   </div>
-  <a class="abtn primary big" id="review-top" href="https://g.page/r/Carqs9zpnYWQECE/review" target="_blank" rel="noopener" style="display:flex;margin-bottom:12px"><span data-en>⭐ Leave a Google review</span><span data-es>⭐ Deja una reseña en Google</span></a>
-  <form class="ask" id="ask" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSeeZveoGx3q3Fksyh367MSqCNitjR4zLjzih0BcO07PlFBfcA/formResponse">
-    <input type="hidden" name="entry.1648541527" id="machine" value="Business card">
-    <fieldset class="kind stack">
-      <legend class="sr"><span data-en>What is this about?</span><span data-es>¿De qué se trata?</span></legend>
-      <input type="radio" id="k0" name="entry.733703616" value="Request / Pedido" required>
-      <label class="abtn ghost big" for="k0"><span data-en>🍫 What should we carry?</span><span data-es>🍫 ¿Qué quieres que tengamos?</span></label>
-      <input type="radio" id="k1" name="entry.733703616" value="Problem / Problema" required>
-      <label class="abtn ghost big" for="k1"><span data-en>🛠 Something wrong?</span><span data-es>🛠 ¿Algo no funciona?</span></label>
-    </fieldset>
-    <div class="more" id="more" hidden>
-      <fieldset class="chips" id="cats">
-        <legend><span data-en>What kind?</span><span data-es>¿De qué tipo?</span> <span class="opt"><span data-en>(optional)</span><span data-es>(opcional)</span></span></legend>
-        <input type="radio" id="c0" name="entry.1419098030" value="Chips &amp; salty snacks / Papitas y botanas">
-        <label for="c0"><span data-en>Chips &amp; salty snacks</span><span data-es>Papitas y botanas</span></label>
-        <input type="radio" id="c1" name="entry.1419098030" value="Candy &amp; sweets / Dulces">
-        <label for="c1"><span data-en>Candy &amp; sweets</span><span data-es>Dulces</span></label>
-        <input type="radio" id="c2" name="entry.1419098030" value="Healthier snacks / Botanas más saludables">
-        <label for="c2"><span data-en>Healthier snacks</span><span data-es>Botanas más saludables</span></label>
-        <input type="radio" id="c3" name="entry.1419098030" value="Drinks: water, soda, juice / Bebidas: agua, refresco, jugo">
-        <label for="c3"><span data-en>Drinks: water, soda, juice</span><span data-es>Bebidas: agua, refresco, jugo</span></label>
-        <input type="radio" id="c4" name="entry.1419098030" value="Energy drinks / Bebidas energéticas">
-        <label for="c4"><span data-en>Energy drinks</span><span data-es>Bebidas energéticas</span></label>
-        <input type="radio" id="c5" name="entry.1419098030" value="Something else / Otra cosa">
-        <label for="c5"><span data-en>Something else</span><span data-es>Otra cosa</span></label>
-      </fieldset>
-      <div>
-        <label class="q" for="where"><span data-en>Which machine or place?</span><span data-es>¿Qué máquina o lugar?</span> <span class="opt"><span data-en>(optional)</span><span data-es>(opcional)</span></span></label>
-        <input type="text" id="where" maxlength="120" autocomplete="off">
-      </div>
-      <div>
-        <label class="q" for="msg"><span data-en id="msg-en">Which item? Tell us more</span><span data-es id="msg-es">¿Qué producto? Cuéntanos más</span> <span class="opt"><span data-en>(optional)</span><span data-es>(opcional)</span></span></label>
-        <textarea id="msg" name="entry.1256768243" maxlength="1000"></textarea>
-      </div>
-      <div>
-        <label class="q" for="who"><span data-en>Your name or phone, if you'd like a reply</span><span data-es>Tu nombre o teléfono, si quieres respuesta</span> <span class="opt"><span data-en>(optional)</span><span data-es>(opcional)</span></span></label>
-        <input type="text" id="who" name="entry.1840015842" maxlength="120" autocomplete="off">
-      </div>
-      <div class="note bad" id="bad" hidden role="alert"><span data-en>That didn't send. Please try again, or call 303-335-0805.</span><span data-es>No se envió. Inténtalo otra vez o llama al 303-335-0805.</span></div>
-      <button class="abtn primary big" type="submit" id="send"><span data-en>Send</span><span data-es>Enviar</span></button>
-    </div>
-  </form>
-  <div class="note ok" id="thanks" hidden role="status" tabindex="-1">
-    <h2><span data-en>Thank you!</span><span data-es>¡Gracias!</span></h2>
-    <p style="margin:0 0 14px" id="thanks-req"><span data-en>Thanks for sharing your snacking style! We read every note.</span><span data-es>¡Gracias por compartir tu estilo de snack! Leemos cada mensaje.</span></p>
-    <p style="margin:0 0 14px" id="thanks-prob" hidden><span data-en>Thanks, we're on it.</span><span data-es>Gracias, ya nos encargamos.</span></p>
-    <button class="abtn ghost" type="button" id="thanks-loy" style="margin-bottom:10px"><span data-en>🎁 Join the Loyalty Program</span><span data-es>🎁 Únete al Programa de lealtad</span></button>
-    <a class="abtn primary" id="thanks-review" href="https://g.page/r/Carqs9zpnYWQECE/review" target="_blank" rel="noopener" style="margin-bottom:10px"><span data-en>⭐ Leave a Google review</span><span data-es>⭐ Deja una reseña en Google</span></a>
-    
-    <button class="abtn ghost" type="button" id="again"><span data-en>Send another</span><span data-es>Enviar otro</span></button>
-  </div>
+  <p class="gfmfoot"><span data-en>Locally Owned ◆ Tap or Cash ◆ Smart Restocking</span><span data-es>Negocio local ◆ Tarjeta o efectivo ◆ Resurtido inteligente</span></p>
   </section>
 
   <section class="plate tc" id="takecharge" aria-labelledby="h-tc">
-    <div class="ph2"><h2 id="h-tc">TAKE CHARGE<sup>™</sup></h2><span class="soon"><span data-en>Coming soon</span><span data-es>Próximamente</span></span></div>
+    <div class="ph2"><h2 id="h-tc">TAKE <svg class="bolt" viewBox="3 2 18 20" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> CHARGE<sup>™</sup></h2></div>
     <p class="line"><b>Power Where You Go</b><br><span data-en>Device power banks to rent or own.</span><span data-es>Baterías portátiles para rentar o comprar.</span></p>
-    <button class="flip tcflip" type="button" aria-pressed="false" data-a-en="Take Charge card, front. Tap to see the back." data-a-es="Tarjeta Take Charge, frente. Toca para ver el reverso." data-b-en="Take Charge card, back: up to 22.5W fast charge, 8,000 mAh bank, rent $5 for 30 minutes or own one. Tap to see the front." data-b-es="Tarjeta Take Charge, reverso: carga rápida de hasta 22.5 W, batería de 8,000 mAh, renta $5 por 30 minutos o compra una. Toca para ver el frente." aria-label="Take Charge card, front. Tap to see the back.">
-      <span class="face front" aria-hidden="true"><svg viewBox="0 0 252 144" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <rect x="9" y="9" width="234" height="126" fill="none" stroke="#f0a500" stroke-width="0.8"/>
-        <path d="M9 7L11 9L9 11L7 9ZM243 7L245 9L243 11L241 9ZM9 133L11 135L9 137L7 135ZM243 133L245 135L243 137L241 135Z" fill="#101010"/>
-        <text x="89" y="62" text-anchor="middle" style="font-family:Montserrat,sans-serif;font-weight:800;font-size:15.5px;letter-spacing:1.3px;fill:#101010">TAKE CHARGE</text>
-        <text x="157.5" y="53.5" style="font-family:Montserrat,sans-serif;font-weight:600;font-size:5px;fill:#101010">™</text>
-        <path d="M24 75.2H72M106 75.2H154" stroke="#f0a500" stroke-width="0.8"/>
-        <g transform="translate(83.5,69.7) scale(0.4583)" fill="#f0a500" stroke="#f0a500" stroke-width="1.5" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></g>
-        <text x="89" y="90.5" text-anchor="middle" style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:10.5px;fill:#101010">Power Where You Go</text>
-        <path d="M24 97.5H154" stroke="#f0a500" stroke-width="0.8"/>
-        <path d="M89 95.5L91 97.5L89 99.5L87 97.5Z" fill="#101010"/>
-        <image href="gfm_card_qr.svg" x="172.5" y="40.5" width="57" height="57"/>
-        <text x="201" y="107.2" text-anchor="middle" style="font-family:Montserrat,sans-serif;font-weight:500;font-size:8px;fill:#4a4f57">Scan to connect</text>
-        <text x="126" y="127.5" text-anchor="middle" style="font-family:Montserrat,sans-serif;font-weight:500;font-size:8px;letter-spacing:0.4px;fill:#4a4f57">Own/Rent a Power Bank&#160;&#160;◆&#160;&#160;Host a Free Station</text>
-      </svg></span>
-      <span class="face rear" aria-hidden="true"><span class="tcb"><span class="tcb-top">TAKE CHARGE<sup>™</sup></span><span class="tcb-grid"><span class="tcb-cell"><b>22.5W</b><i><span data-en>max fast charge</span><span data-es>carga rápida máx.</span></i></span><span class="tcb-cell"><b>8,000<small>mAh</small></b><i><span data-en>power bank</span><span data-es>batería</span></i></span><span class="tcb-cell hot"><b>$5</b><i><span data-en>for 30 minutes</span><span data-es>por 30 minutos</span></i></span></span><span class="tcb-bat" aria-hidden="true"><span class="tcb-fill"></span><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span class="tcb-foot"><span data-en>Rent one, or own one.</span><span data-es>Renta una o compra una.</span></span></span></span>
+    <button class="flip tcflip" type="button" aria-pressed="false" data-a-en="Take Charge card, front: Power Where You Go. Own/Rent a Power Bank. Host a Free Station. Tap to see the back." data-a-es="Tarjeta Take Charge, frente, en inglés: Power Where You Go. Own/Rent a Power Bank. Host a Free Station. Toca para ver el reverso." data-b-en="Take Charge card, back: up to 22.5W fast charge, 8,000 mAh bank, rent or own one. Tap to see the front." data-b-es="Tarjeta Take Charge, reverso: carga rápida de hasta 22.5 W, batería de 8,000 mAh, renta o compra una. Toca para ver el frente." aria-label="Take Charge card, front: Power Where You Go. Own/Rent a Power Bank. Host a Free Station. Tap to see the back.">
+      <span class="face front" aria-hidden="true"><img src="card_tc_front.webp?v=20261205" alt="Take Charge card front: Power Where You Go. Own or rent a power bank, host a free station."></span>
+      <span class="face rear" aria-hidden="true"><span class="tcb"><span class="tcb-top">TAKE <svg class="bolt" viewBox="3 2 18 20" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> CHARGE<sup>™</sup></span><span class="tcb-grid"><span class="tcb-cell"><b>22.5W</b><i><span data-en>max fast charge</span><span data-es>carga rápida máx.</span></i></span><span class="tcb-cell"><b>8,000<small>mAh</small></b><i><span data-en>power bank</span><span data-es>batería</span></i></span></span><span class="tcb-bat" aria-hidden="true"><span class="tcb-fill"></span><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span class="tcb-foot"><span data-en>Rent one, or own one.</span><span data-es>Renta una o compra una.</span></span></span></span>
     </button>
     <p class="hint"><span data-en>Tap the card to flip it</span><span data-es>Toca la tarjeta para voltearla</span></p>
     <div class="row">
-      <a class="btn wide" href="tel:+13033350805"><span>📞 <span data-en>Call about a station</span><span data-es>Llama para pedir una estación</span> <span class="nw">·&nbsp;303-335-0805</span></span></a>
+      <a class="btn wide" href="tel:+13033350805"><span aria-hidden="true">📞</span> <span data-en>Order your station</span><span data-es>Pide tu estación</span></a>
     </div>
+    <p class="area"><span class="soon"><span data-en>Serving Denver Metro</span><span data-es>Área metro de Denver</span></span><span class="beyond"><span data-en>and beyond</span><span data-es>y más allá</span></span></p>
   </section>
 
   <section class="plate st" id="studio" aria-labelledby="h-st">
-    <h2 id="h-st">Two Miles Studio</h2>
-    <p class="line"><span data-en>We make websites, digital cards, print and flyers.</span><span data-es>Hacemos sitios web, tarjetas digitales, impresos y volantes.</span></p>
-    <div class="stcard"><span class="st-bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="st-name">Two Miles Studio</span><span class="st-sub"><span data-en>Websites · Digital cards · Print · Flyers</span><span data-es>Sitios web · Tarjetas digitales · Impresos · Volantes</span></span><span class="st-url">twomilesstudio.com</span></div>
+    <h2 id="h-st"><span class="ticks" aria-hidden="true"><i></i><i></i></span>Two Miles Studio</h2>
+    <p class="line st-make-h"><span data-en>We make:</span><span data-es>Hacemos:</span></p>
+    <ul class="st-make">
+      <li><span data-en>Websites</span><span data-es>Sitios web</span></li>
+      <li><span data-en>Digital cards you tap or scan</span><span data-es>Tarjetas digitales que tocas o escaneas</span></li>
+      <li><span data-en>One card for more than one business</span><span data-es>Una tarjeta para más de un negocio</span></li>
+      <li><span data-en>Business cards, flyers and print for your shop</span><span data-es>Tarjetas de presentación, volantes e impresos para tu negocio</span></li>
+      <li><span data-en>QR codes and QR stickers</span><span data-es>Códigos QR y calcomanías con QR</span></li>
+      <li><span data-en>Pages and cards in English and Spanish</span><span data-es>Páginas y tarjetas en español e inglés</span></li>
+    </ul>
+    <a class="stcard care" href="https://twomilesstudio.com/" target="_blank" rel="noopener">
+      <span class="st-top"><span class="st-brand"><span class="ticks" aria-hidden="true"><i></i><i></i></span>Two Miles Studio</span><span class="st-url">twomilesstudio.com</span></span>
+      <span class="st-hero">
+        <span class="st-h1 st-care">C.A.R.E.<svg class="st-sig" viewBox="0 0 48 24" aria-hidden="true"><path d="M1 17 H14 L17 10 L20 17 H24 L28 3 L32 17 H47"/></svg></span>
+        <span class="st-say"><span data-en>Connected And Running, Every day.</span><span data-es>Conectado y funcionando, todos los días.</span></span>
+        <span class="st-sub"><span data-en>Our C.A.R.E. system checks your site around the clock. If it goes down, we&rsquo;re alerted right away and Operations gets it back up. During business hours that&rsquo;s the same day. If it goes down at night or on a weekend, it&rsquo;s handled by the next business morning.</span><span data-es>Nuestro sistema C.A.R.E. revisa tu sitio las 24 horas. Si se cae, nos llega la alerta al instante y Operaciones lo vuelve a poner en línea. En horario de trabajo, se resuelve el mismo día. Si se cae de noche o en fin de semana, se atiende la mañana del siguiente día hábil.</span></span>
+        <span class="st-go"><span class="st-btn"><span data-en>Get started here with C.A.R.E.</span><span data-es>Empieza aquí con C.A.R.E.</span></span><span class="st-road" aria-hidden="true"><i></i><i></i></span></span>
+      </span>
+    </a>
     <div class="row">
       <a class="btn go wide" href="mailto:hello@twomilesstudio.com">✉️ hello@twomilesstudio.com</a>
       <a class="btn wide" href="https://twomilesstudio.com/" target="_blank" rel="noopener">🌐 <span data-en>Website</span><span data-es>Sitio web</span></a>
+      <a class="btn go wide" href="https://twomilesstudio.com/ask/" target="_blank" rel="noopener">📝 <span data-en>Start a project</span><span data-es>Empieza un proyecto</span></a>
     </div>
+    <p class="hint"><span data-en>The form opens in a new tab. Close it to come back to this card.</span><span data-es>El formulario se abre en otra pestaña. Ciérrala para volver a esta tarjeta.</span></p>
   </section>
 
-  <footer>Locally Owned ◆ Tap or Cash ◆ Smart Restocking<br>GlassFront Markets · <a href="../">glassfrontmarkets.com</a> · <a href="../privacy/"><span data-en>Privacy</span><span data-es>Privacidad</span></a></footer>
+  <footer><span data-en>Elite Digital Card · made by</span><span data-es>Tarjeta Digital Elite · hecha por</span> <a href="https://twomilesstudio.com/" target="_blank" rel="noopener">Two Miles Studio</a> · <a href="../privacy/" target="_blank" rel="noopener"><span data-en>Privacy</span><span data-es>Privacidad</span></a></footer>
 </main>
+<button type="button" class="totop" id="totop"><span aria-hidden="true">↑</span> <span data-en>Top</span><span data-es>Arriba</span></button>
 <script>
 (function () {
   var saved = null; try { saved = localStorage.getItem("gfm_lang"); } catch (e) {}
@@ -431,158 +382,6 @@ body.es [data-es] { display: revert; }
   document.getElementById("en").onclick = function () { set(false); };
   document.getElementById("es").onclick = function () { set(true); };
   set(es);
-
-  var form = document.getElementById("ask"), more = document.getElementById("more"), cats = document.getElementById("cats");
-  var send = document.getElementById("send"), bad = document.getElementById("bad"), thanks = document.getElementById("thanks");
-  var REQUEST = "Request / Pedido";
-  var MACHINE0 = document.getElementById("machine").value;
-  function pick() {
-    var k = form.querySelector('input[name="entry.733703616"]:checked');
-    if (!k) return;
-    var isReq = k.value === REQUEST;
-    more.hidden = false;
-    cats.hidden = !isReq; cats.disabled = !isReq;
-    document.getElementById("msg-en").textContent = isReq ? "Which item? Tell us more" : "What's wrong?";
-    document.getElementById("msg-es").textContent = isReq ? "¿Qué producto? Cuéntanos más" : "¿Qué no funciona?";
-  }
-  Array.prototype.forEach.call(form.querySelectorAll('input[name="entry.733703616"]'), function (r) { r.addEventListener("change", pick); });
-  pick();
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    if (!form.querySelector('input[name="entry.733703616"]:checked')) return;
-    send.disabled = true; bad.hidden = true;
-    var where = document.getElementById("where");
-    if (where) document.getElementById("machine").value = "Business card" + (where.value.trim() ? ": " + where.value.trim() : "");
-    var body = new URLSearchParams(new FormData(form));
-    var ctl = window.AbortController ? new AbortController() : null;
-    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
-    (TESTMODE ? Promise.resolve() : fetch(form.action, { method: "POST", mode: "no-cors", body: body, signal: ctl ? ctl.signal : undefined }))
-      .then(function () {
-        var kk = form.querySelector('input[name="entry.733703616"]:checked'), prob = !!(kk && kk.value.indexOf("Problem") === 0);
-        document.getElementById("thanks-req").hidden = prob; document.getElementById("thanks-prob").hidden = !prob;
-        document.getElementById("thanks-review").hidden = prob;
-        document.getElementById("thanks-loy").hidden = prob || loyDone();
-        if (!prob) { document.getElementById("loy").hidden = true; document.getElementById("review-top").style.display = "none"; }
-        document.getElementById("loythanks").hidden = true; bibleHide();
-        form.reset(); more.hidden = true; document.getElementById("machine").value = MACHINE0;
-        form.hidden = true; thanks.hidden = false; thanks.focus();
-      })
-      .catch(function () { bad.hidden = false; })
-      .then(function () { if (timer) clearTimeout(timer); send.disabled = false; });
-  });
-
-  var LOYALTY_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSekFhEJcHED2ex-7IjYdUgV7VUyA5AVYMCfQlZhcb1g9b502A/formResponse", LOYALTY_FIELDS = {"name": "entry.1371217746", "last4": "entry.509868005", "card": "entry.2037776908", "machine": "entry.494524363", "recent": "entry.849647911", "phone": "entry.194155032", "optin": "entry.1249932599"}, LOYALTY_TEST = /[?&]loyaltytest=1/.test(location.search);
-  var TESTMODE = /[?&]test=1(&|$)/.test(location.search);
-  var loyBtn = document.getElementById("loyopen"), loyForm = document.getElementById("loypanel");
-  var loy4 = document.getElementById("loy4"), loyName = document.getElementById("loyname");
-  function loyDone() { if (TESTMODE) return false; try { return localStorage.getItem("gfm_loy") === "1"; } catch (e) { return false; } }
-  function asksBack() { document.getElementById("loy").hidden = false; if (!loyBtn.hidden) document.getElementById("review-top").style.display = "flex"; }
-  document.getElementById("thanks-loy").onclick = function () {
-    document.getElementById("thanks").hidden = true; document.getElementById("ask").hidden = false; asksBack();
-    if (loyForm.hidden) loyBtn.click();
-    loyBtn.scrollIntoView({ block: "start" });
-  };
-  loyBtn.onclick = function () {
-    var open = loyForm.hidden; loyForm.hidden = !open; loyBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) loyForm.focus();
-  };
-  function showBox(el) { try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { el.scrollIntoView(); } }
-  document.addEventListener("focusin", function (ev) {
-    var el = ev.target;
-    if (!el || !/^(INPUT|TEXTAREA)$/.test(el.tagName) || el.type === "radio" || el.type === "checkbox" || !el.form) return;
-    setTimeout(function () { showBox(el); }, 300);
-    if (window.visualViewport) { var once = function () { window.visualViewport.removeEventListener("resize", once); if (document.activeElement === el) showBox(el); }; window.visualViewport.addEventListener("resize", once); }
-  });
-  function only4(v) { return v.replace(/\D/g, ""); }
-  function guard4(el, errId) {
-    var over = 0;
-    function tooLong() { el.value = ""; over = Date.now(); var er = document.getElementById(errId); if (er) er.hidden = false; }
-    el.addEventListener("beforeinput", function (ev) {
-      if (!ev.inputType || ev.inputType.indexOf("insert") !== 0 || ev.data == null) return;
-      if (Date.now() - over < 1500) { ev.preventDefault(); over = Date.now(); return; }
-      var s = el.selectionStart, f = el.selectionEnd, v = el.value;
-      if (only4(s == null ? v + ev.data : v.slice(0, s) + ev.data + v.slice(f)).length > 4) { ev.preventDefault(); tooLong(); }
-    });
-    el.addEventListener("input", function () {
-      var c = only4(el.value); if (c.length > 4) { tooLong(); return; } if (c !== el.value) el.value = c;
-      if (c.length === 4) { var er = document.getElementById(errId); if (er) er.hidden = true; }
-    });
-    el.addEventListener("paste", function (ev) { ev.preventDefault(); });
-  }
-  guard4(loy4, "loy4-err");
-  function loyalty_save(entry) {
-    if (TESTMODE) return Promise.resolve();
-    if (LOYALTY_ENDPOINT) {
-      return fetch(LOYALTY_ENDPOINT, { method: "POST", mode: "no-cors", body: (function () { var F = LOYALTY_FIELDS, o = {}; o[F.name] = entry.name; o[F.last4] = entry.last4; o[F.card] = entry.card; o[F.machine] = entry.machine; o[F.recent] = entry.recent; o[F.phone] = entry.phone; if (entry.optin) o[F.optin] = entry.optin; return new URLSearchParams(o); })() });
-    }
-    if (LOYALTY_TEST) { window.__loyaltyTestEntry = entry; return Promise.resolve(); }
-    return Promise.reject(new Error("loyalty save not wired"));
-  }
-  loyForm.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var name = loyName.value.trim(), d = only4(loy4.value), card = loyForm.querySelector('input[name="loycard"]:checked');
-    var okName = !!name, ok4 = /^\d{4}$/.test(loy4.value), okCard = !!card;
-    var phone = document.getElementById("loyphone").value.trim(), okPhone = phone.replace(/\D/g, "").length >= 10;
-    document.getElementById("loyphone-err").hidden = okPhone;
-    document.getElementById("loyname-err").hidden = okName; document.getElementById("loy4-err").hidden = ok4;
-    document.getElementById("loycard-err").hidden = okCard;
-    if (!(okName && ok4 && okCard && okPhone)) return;
-    var b = document.getElementById("loysend"); b.disabled = true; document.getElementById("loybad").hidden = true;
-    var mach = document.getElementById("machine").value;
-    var where = document.getElementById("where"); if (where && where.value.trim()) mach = "Business card: " + where.value.trim();
-    loyalty_save({ name: name, last4: d, card: card.value, machine: mach, phone: phone, optin: (document.getElementById("loyoptbox").checked ? document.getElementById("loyoptbox").value : ""), recent: (loyForm.querySelector('input[name="loyrecent"]:checked') || { value: "" }).value, lang: document.body.classList.contains("es") ? "es" : "en" })
-      .then(function () { if (!TESTMODE) { try { localStorage.setItem("gfm_loy", "1"); } catch (e) {} } thanks.hidden = true; loyForm.hidden = true; loyForm.reset(); Array.prototype.forEach.call(loyForm.querySelectorAll(".err"), function (x) { x.hidden = true; }); var t = document.getElementById("loythanks"); t.hidden = false; t.focus(); loyBtn.hidden = true; document.getElementById("review-top").style.display = "none"; form.reset(); more.hidden = true; form.hidden = false; bibleHide(); })
-      .catch(function () { document.getElementById("loybad").hidden = false; })
-      .then(function () { b.disabled = false; });
-  });
-
-
-  var BIBLE_URL = "", BIBLE_MARK = "FREE BIBLE REQUEST", BIBLE_PICKUP = false;
-  var bibBtn = document.getElementById("bibleopen"), bibForm = document.getElementById("biblepanel"), bibThanks = document.getElementById("biblethanks");
-  function bibleClear() { bibForm.reset(); biblePick(); var eb = document.getElementById("bibleemailbox"); if (eb) eb.hidden = true; var bd = document.getElementById("biblebad"); if (bd) bd.hidden = true; Array.prototype.forEach.call(bibForm.querySelectorAll(".err"), function (x) { x.hidden = true; }); }
-  function bibleHide() { if (bibBtn) { bibleClear(); bibForm.hidden = true; bibThanks.hidden = true; bibBtn.hidden = false; bibBtn.setAttribute("aria-expanded", "false"); } }
-  function bibleMode() { if (!BIBLE_PICKUP) return "text"; var r = bibForm.querySelector('input[name="biblehow"]:checked'); return r ? r.value : ""; }
-  var bibEmail = document.getElementById("bibleemail");
-  function bibleOpts() { return Array.prototype.map.call(document.querySelectorAll('input[name="bibleopt"]:checked'), function (c) { return c.value; }); }
-  function biblePick() { document.getElementById("biblephonebox").hidden = bibleMode() !== "text"; }
-  if (bibBtn) {
-    bibBtn.onclick = function () {
-      var open = bibForm.hidden; bibForm.hidden = !open; bibBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      if (open) { thanks.hidden = true; document.getElementById("loythanks").hidden = true; bibThanks.hidden = true; form.reset(); more.hidden = true; form.hidden = false; asksBack(); bibForm.focus(); }
-    };
-    Array.prototype.forEach.call(bibForm.querySelectorAll('input[name="biblehow"]'), function (r) { r.addEventListener("change", biblePick); });
-    biblePick();
-    Array.prototype.forEach.call(bibForm.querySelectorAll('input[name="bibleopt"]'), function (r) { r.addEventListener("change", function () { document.getElementById("bibleemailbox").hidden = !bibleOpts().length; }); });
-    bibForm.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var how = bibleMode(), name = document.getElementById("biblename").value.trim(), phone = document.getElementById("biblephone").value.trim();
-      var okHow = !!how, okPhone = how !== "text" || phone.replace(/\D/g, "").length >= 10;
-      document.getElementById("biblehow-err").hidden = okHow; document.getElementById("biblephone-err").hidden = okPhone;
-      var bl = bibForm.querySelector('input[name="biblelang"]:checked'), okLang = !!bl;
-      document.getElementById("biblelang-err").hidden = okLang;
-      var opts = bibleOpts(), email = bibEmail ? bibEmail.value.trim() : "", okEmail = !opts.length || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
-      if (bibEmail) document.getElementById("bibleemail-err").hidden = okEmail;
-      if (!(okHow && okPhone && okLang && okEmail)) return;
-      var bb = document.getElementById("biblesend"); bb.disabled = true; document.getElementById("biblebad").hidden = true;
-      var lang = document.body.classList.contains("es") ? "es" : "en";
-      var o = {};
-      o["entry.733703616"] = REQUEST;
-      o["entry.1648541527"] = document.getElementById("machine").value;
-      o["entry.1256768243"] = BIBLE_MARK + " | " + "text me to arrange" + " | name: " + (name || "-") + " | phone: " + (how === "text" ? phone : "-") + " | lang: " + lang + " | bible: " + bl.value + (opts.length ? " | email opt-in: " + opts.join("+") + " | email: " + email + " | consent: " + new Date().toISOString() : "");
-      o["entry.1840015842"] = how === "text" ? phone : name;
-      (TESTMODE ? Promise.resolve() : fetch(form.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(o) }))
-        .then(function () {
-          thanks.hidden = true; document.getElementById("loythanks").hidden = true; bibForm.hidden = true; bibleClear();
-          document.getElementById("biblethanks-text").hidden = how !== "text"; var bp = document.getElementById("biblethanks-pick"); if (bp) bp.hidden = how !== "pickup";
-          bibThanks.hidden = false; bibThanks.focus();
-        })
-        .catch(function () { document.getElementById("biblebad").hidden = false; })
-        .then(function () { bb.disabled = false; });
-    });
-  }
-  document.getElementById("again").onclick = function () {
-    form.reset(); more.hidden = true; thanks.hidden = true; bibleHide(); form.hidden = false; asksBack(); document.getElementById("gfmask").scrollIntoView({block: "start"});
-  };
 })();
 </script>
 <script>
@@ -594,6 +393,45 @@ body.es [data-es] { display: revert; }
   Array.prototype.forEach.call(cards, function (f) { f.addEventListener("click", function () { f.classList.toggle("back"); say(f); }); say(f); });
   function all() { Array.prototype.forEach.call(cards, say); }
   document.getElementById("en").addEventListener("click", all); document.getElementById("es").addEventListener("click", all);
+})();
+</script>
+<script>
+(function () {
+  var s = document.getElementById("share"); if (!s) return;
+  var T = {   /* share text by page language; the same switch as the EN/ES toggle */
+    en: { sms: "Elias: GlassFront Markets, Take Charge and Two Miles Studio, one card: ", title: "Elias: one card, three businesses", text: "GlassFront Markets, Take Charge and Two Miles Studio, one card." },
+    es: { sms: "Elias: GlassFront Markets, Take Charge y Two Miles Studio, en una sola tarjeta: ", title: "Elias: una tarjeta, tres negocios", text: "GlassFront Markets, Take Charge y Two Miles Studio, en una sola tarjeta." }
+  };
+  var URL_ = "https://glassfrontmarkets.com/card/";
+  function L() { return document.body.classList.contains("es") ? "es" : "en"; }
+  function link() { s.setAttribute("href", "sms:?&body=" + encodeURIComponent(T[L()].sms + URL_)); }
+  link();
+  document.getElementById("en").addEventListener("click", link); document.getElementById("es").addEventListener("click", link);
+  if (!navigator.share) return;   /* phones with a share sheet use it; others keep the text-message link */
+  s.addEventListener("click", function (e) {
+    e.preventDefault();
+    navigator.share({ title: T[L()].title, text: T[L()].text, url: URL_ }).catch(function () {});
+  });
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById("totop");
+  var last = 0;
+  function chk() {
+    var y = window.pageYOffset || document.documentElement.scrollTop, d = document.documentElement;
+    var end = y + window.innerHeight >= d.scrollHeight - 80;
+    if (y <= 700) { b.classList.remove("show"); last = y; return; }
+    if (end) { b.classList.add("show"); last = y; return; }
+    if (Math.abs(y - last) < 8) return;
+    b.classList.toggle("show", y < last); last = y;
+  }
+  window.addEventListener("scroll", chk, { passive: true }); chk();
+  b.addEventListener("click", function () {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+    var h = document.querySelector(".who h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+  });
 })();
 </script>
 </body>
