@@ -117,7 +117,7 @@ a { color: inherit; }
 .tc .btn.alt { background: #fff; color: var(--ink); border: 1.5px solid var(--amber); }
 
 .st { background: var(--st-panel); color: var(--st-text); border: 1.5px solid var(--st-glow); box-shadow: 0 0 0 1px rgba(109,92,240,.55), 0 0 10px rgba(109,92,240,.8), 0 0 26px rgba(109,92,240,.45), inset 0 0 14px rgba(109,92,240,.3); }
-.st h2 { font-weight: 800; color: var(--st-glow); display: flex; align-items: baseline; gap: 10px; }
+.st h2 { font: 800 19.2px/1.2 "Overpass", var(--mont); letter-spacing: -.01em; color: var(--st-glow); text-shadow: 0 0 22px rgba(162,148,255,.35); display: flex; align-items: baseline; gap: 8px; } /* the site's .mark + .tms (home_mix site.css:38-42, :176) */
 .st .line { color: var(--st-mute); }
 .st .btn { background: transparent; color: var(--st-glow); border: 1.5px solid var(--st-glow); }
 .st .btn.go { background: var(--st-glow); color: var(--st-ink); }
@@ -250,33 +250,35 @@ body.es [data-es] { display: revert; }
 .stcard:hover { border-color: #B5AAFF; }
 .stcard:focus-visible { outline: 3px solid var(--st-glow); outline-offset: 3px; }
 .st-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2.4cqw 3.6cqw; border-bottom: 1px solid var(--st-line); background: var(--st-ink); }
-.st-brand { display: inline-flex; align-items: baseline; gap: .55em; font: 800 clamp(10.5px, 3.7cqw, 15px)/1 var(--mont); letter-spacing: -.01em; color: var(--st-text); white-space: nowrap; }
+.st-brand { display: inline-flex; align-items: baseline; gap: .42em; font: 800 clamp(10.5px, 3.7cqw, 15px)/1 "Overpass", var(--mont); letter-spacing: -.01em; color: var(--st-glow); text-shadow: 0 0 22px rgba(162,148,255,.35); white-space: nowrap; }
 .st-url { min-width: 0; padding: .35em .8em; border-radius: 6px; background: var(--st-panel); border: 1px solid var(--st-line); font: 600 clamp(9px, 2.9cqw, 12px)/1 var(--mont); color: var(--st-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .st-hero { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2.2cqw; padding: 3cqw 5cqw 3.6cqw; }
 .st-h1 { font: 800 clamp(17px, 7.4cqw, 32px)/1 var(--mont); letter-spacing: -.035em; color: #fff; }
 .st-sub { font: 500 clamp(11px, 3.75cqw, 13px)/1.3 var(--mont); color: var(--st-mute); max-width: 40ch; }
 .st-go { display: flex; align-items: center; gap: 4cqw; margin-top: .6cqw; }
 .st-btn { flex: none; display: inline-flex; align-items: center; padding: .6em 1.15em; border-radius: 999px; background: var(--st-glow); color: var(--st-ink); font: 800 clamp(9.5px, 3.1cqw, 13px)/1 var(--mont); letter-spacing: -.01em; box-shadow: 0 0 20px -6px #6D5CF0; white-space: nowrap; }
-.st-road { position: relative; flex: 1; height: 6cqw; max-height: 26px; }
-.st-road::before { content: ""; position: absolute; left: 0; right: 0; top: 48%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--st-line), #6D5CF0 55%, var(--st-glow)); }
-.st-road i { position: absolute; bottom: 0; width: 3px; border-radius: 2px; background: var(--st-glow); }
-.st-road i:first-child { left: 42%; height: 55%; }
-.st-road i:last-child { right: 0; height: 100%; box-shadow: 0 0 12px var(--st-glow); }
+.st-road { flex: 1; min-width: 0; display: block; overflow: visible; }
+.st-road path { fill: none; stroke: var(--st-glow); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px var(--st-glow)); stroke-dasharray: 100; stroke-dashoffset: 0; } /* the site's .road line (home_mix index.html:290, site.css:157-160) */
+@media (prefers-reduced-motion: no-preference) { .st-road path { animation: stbeat 1.8s .3s ease-out 1 both; } }
+@keyframes stbeat { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @container (max-width: 250px) { .st-sub { display: none !important; } }
 .st .line.st-make-h { margin-bottom: 4px; }
 .st-make { list-style: none; margin: 0 0 14px; padding: 0; color: var(--st-mute); font-size: 14px; line-height: 1.35; }
 .st-make li { position: relative; padding-left: 14px; margin: 2px 0; }
 .st-make li::before { content: ""; position: absolute; left: 2px; top: .4em; width: 3px; height: .73em; border-radius: 2px; background: var(--st-glow); }
 .stcard.care { aspect-ratio: auto; }
-.st-care { display: flex; align-items: center; gap: .3em; }
+.st-care { display: flex; align-items: baseline; gap: .3em; }
+.st-care .st-sig { align-self: baseline; transform: translateY(29.2%); } /* pulse sits on the C.A.R.E. baseline, the site's h2.care-head .sig rule (home_mix assets/site.css:180); Elias 12-08 19:1x "it looks best not floating" */
+.st-go .st-road { align-self: flex-end; transform: translateY(29.2%); } /* the flat line rests on the button's bottom edge, not mid-air (same 17/24 flat-line math); Elias 12-08 19:1x */
 .st-care .st-sig { width: 1.3em; height: .65em; flex: none; fill: none; stroke: var(--st-glow); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 4px var(--st-glow)); }
 .st-say { font: 700 clamp(11px, 3.9cqw, 15px)/1.2 var(--mont); color: var(--st-glow); margin-top: -1cqw; }
 .st .hint { color: var(--st-mute); margin: 8px 0 0; }
 .plate.st { margin-top: 14px; }
-.ticks { --h: .73em; display: inline-flex; align-items: flex-end; gap: calc(var(--h) * .2); height: var(--h); flex: none; } /* bars = cap height, bottom on the wordmark's baseline (tower_logo_align, 12-06) */
-.ticks i { width: calc(var(--h) * .28); background: var(--st-glow); border-radius: 2px; display: block; }
-.ticks i:first-child { height: 57.5%; }
-.ticks i:last-child { height: 100%; box-shadow: 0 0 calc(var(--h) * .6) var(--st-glow); }
+.ticks { display: inline-flex; align-items: flex-end; gap: .2083em; height: 1.1458em; flex: none; font-size: 1em; } /* the site's mark: bars 4px wide, 4px apart, 12px and 22px tall beside a 19.2px wordmark (site.css:38-41); em of the wordmark; bottom on its baseline */
+.ticks i { width: .2083em; background: var(--st-glow); border-radius: 2px; display: block; }
+.ticks i:first-child { height: 54.55%; }
+.ticks i:last-child { height: 100%; box-shadow: 0 0 .729em var(--st-glow); }
+@font-face { font-family: "Overpass"; src: url("overpass-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 .wrap { padding-bottom: 84px; }
 .totop { position: fixed; right: max(10px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 5; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); font: 700 13px/1 var(--sans); box-shadow: 0 4px 14px rgba(0,40,80,.22); cursor: pointer; display: none; align-items: center; gap: 6px; }
 .totop.show { display: inline-flex; }
@@ -307,20 +309,20 @@ body.es [data-es] { display: revert; }
     <h2 id="h-st"><span class="ticks" aria-hidden="true"><i></i><i></i></span>Two Miles Studio</h2>
     <p class="line st-make-h"><span data-en>We make:</span><span data-es>Hacemos:</span></p>
     <ul class="st-make">
-      <li><span data-en>Websites</span><span data-es>Sitios web</span></li>
+      <li><span data-en>Websites for your business</span><span data-es>Sitios web para tu negocio</span></li>
       <li><span data-en>Digital cards you tap or scan</span><span data-es>Tarjetas digitales que tocas o escaneas</span></li>
       <li><span data-en>One card for more than one business</span><span data-es>Una tarjeta para más de un negocio</span></li>
       <li><span data-en>Business cards, flyers and print for your shop</span><span data-es>Tarjetas de presentación, volantes e impresos para tu negocio</span></li>
-      <li><span data-en>QR codes and QR stickers</span><span data-es>Códigos QR y calcomanías con QR</span></li>
-      <li><span data-en>Pages and cards in English and Spanish</span><span data-es>Páginas y tarjetas en español e inglés</span></li>
+      <li><span data-en>QR codes, lock-screen QR and QR stickers</span><span data-es>Códigos QR, QR en la pantalla de bloqueo y calcomanías con QR</span></li>
+      <li><span data-en>Pages in English and Spanish</span><span data-es>Páginas en español e inglés</span></li>
     </ul>
     <a class="stcard care" href="https://twomilesstudio.com/">
       <span class="st-top"><span class="st-brand"><span class="ticks" aria-hidden="true"><i></i><i></i></span>Two Miles Studio</span><span class="st-url">twomilesstudio.com</span></span>
       <span class="st-hero">
         <span class="st-h1 st-care">C.A.R.E.<svg class="st-sig" viewBox="0 0 48 24" aria-hidden="true"><path d="M1 17 H14 L17 10 L20 17 H24 L28 3 L32 17 H47"/></svg></span>
-        <span class="st-say"><span data-en>Connected And Running, Every day.</span><span data-es>Conectado y funcionando, todos los días.</span></span>
-        <span class="st-sub"><span data-en>Our C.A.R.E. system checks your site around the clock. If it goes down, we&rsquo;re alerted right away and Operations gets it back up. During business hours that&rsquo;s the same day. If it goes down at night or on a weekend, it&rsquo;s handled by the next business morning.</span><span data-es>Nuestro sistema C.A.R.E. revisa tu sitio las 24 horas. Si se cae, nos llega la alerta al instante y Operaciones lo vuelve a poner en línea. En horario de trabajo, se resuelve el mismo día. Si se cae de noche o en fin de semana, se atiende la mañana del siguiente día hábil.</span></span>
-        <span class="st-go"><span class="st-btn"><span data-en>Get started here with C.A.R.E.</span><span data-es>Empieza aquí con C.A.R.E.</span></span><span class="st-road" aria-hidden="true"><i></i><i></i></span></span>
+        <span class="st-say"><span data-en>Connected, Always Running, Every day.</span><span data-es>Conectado, siempre funcionando, todos los días.</span></span>
+        <span class="st-sub"><span data-en>Our C.A.R.E. systems monitor your site 24/7 and alert us if it is ever down. Anything critical is handled by operations. An alert after 9&nbsp;pm waits until 5&nbsp;am and is handled first thing.</span><span data-es>Nuestros sistemas C.A.R.E. monitorean tu sitio las 24 horas, los 7 días, y nos avisan si se cae. Lo crítico lo atiende Operaciones. Una alerta después de las 9&nbsp;pm espera hasta las 5&nbsp;am y se atiende a primera hora.</span</span></span>
+        <span class="st-go"><span class="st-btn"><span data-en>Get started here with C.A.R.E.</span><span data-es>Empieza aquí con C.A.R.E.</span></span><svg class="st-road" viewBox="0 0 192 24" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path pathLength="100" d="M0 17 H34 L37 10 L40 17 H44 L48 3 L52 17 H126 L129 10 L132 17 H136 L140 3 L144 17 H192"/></svg></span>
       </span>
     </a>
     <div class="row">
