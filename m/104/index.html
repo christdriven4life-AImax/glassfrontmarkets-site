@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css?v=20261016d">
 <style>
-.lang { display: flex; justify-content: flex-end; gap: 6px; padding: 12px 16px 0; }   /* its own row: absolute sat on the logo on phones (10-09) */
+.lang { display: flex; justify-content: flex-end; gap: 6px; padding: 12px 16px 0; }
 .lang button { font: 600 13px var(--sans); border: 1.5px solid var(--navy); background: #fff; color: var(--navy); border-radius: 8px; padding: 5px 10px; }
 .lang button.on { background: var(--navy); color: #fff; }
 .machine { color: var(--slate); font-weight: 600; letter-spacing: 3px; font-size: 13px; margin-top: 22px; }
@@ -25,7 +25,6 @@
 [data-es] { display: none; }
 body.es [data-en] { display: none; }
 body.es [data-es] { display: revert; }
-/* v2 (10-11): the form lives on this page; the machine is a hidden fixed value */
 .ask { text-align: left; }
 .ask fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .ask legend, .ask .q { display: block; font-weight: 600; font-size: 16px; color: var(--ink); margin: 0 0 8px; padding: 0; }
@@ -48,7 +47,6 @@ body.es [data-es] { display: revert; }
 .note.ok { background: var(--mist); border: 1px solid var(--line); }
 .note.ok h2 { font: 700 24px/1.2 var(--sans); color: var(--navy); margin: 0 0 6px; }
 .note.bad { background: #fff4f2; border: 1px solid #f1c5bd; color: #8a2a1b; margin: 0 0 12px; padding: 14px; font-size: 15px; }
-/* v5 (11-19): the Loyalty Program bar: same look as the .btn.ghost bars; opens a small panel */
 .loy { text-align: left; margin: 0 0 12px; }
 .loy > button.btn { width: 100%; cursor: pointer; justify-content: center; }
 .loy > button.btn::after { content: "▾"; margin-left: 4px; }
@@ -66,9 +64,12 @@ body.es [data-es] { display: revert; }
 .loy fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .loy .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .loy #loyoptin { grid-template-columns: 1fr; }
-.loy #loyoptin label { text-align: left; display: flex; align-items: center; gap: 12px; min-height: 44px; }
-.loy #loyoptin label::before { content: "☐"; font-size: 26px; line-height: 1; color: var(--navy); flex: none; }   /* a visible box: turns to a check when tapped (11-20) */
-.loy #loyoptin input:checked + label::before { content: "✓"; font-weight: 700; }
+.loy #loyoptin label, .loy #bibleoptin label[for] { text-align: left; display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.loy #loyoptin label::before, .loy #bibleoptin input + label::before { content: "☐"; font-size: 26px; line-height: 1; color: var(--navy); flex: none; }
+.loy #loyoptin input:checked + label::before, .loy #bibleoptin input:checked + label::before { content: "✓"; font-weight: 700; }
+.loy #bibleoptin #bibleemailbox label { border: 0; padding: 0; display: block; min-height: 0; }
+.loy #bibleoptin #bibleemailbox label::before { content: none; }
+.loy input[type=email] { width: 100%; font: 16px/1.4 var(--sans); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #fff; color: var(--ink); }
 .loy .chips legend, .loy .chips .err { grid-column: 1 / -1; }
 .loy .chips input:checked + label { border-color: var(--navy); background: var(--mist); color: var(--navy); font-weight: 600; box-shadow: inset 0 0 0 1px var(--navy); }
 .loy .chips input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -78,6 +79,10 @@ body.es [data-es] { display: revert; }
 .loy button.btn.primary { width: 100%; cursor: pointer; border: 0; }
 .loy .note.bad { margin: 0; }
 .loy .note.ok { margin: 10px 0 0; }
+.bible { margin: 14px 0 0; }
+.bible .chips { grid-template-columns: 1fr; }
+.bible .chips label { text-align: left; }
+.bible #biblephonebox[hidden] { display: none !important; }
 </style>
 <noscript><style>.ask .more { display: grid !important; }</style></noscript>
 </head>
@@ -95,9 +100,9 @@ body.es [data-es] { display: revert; }
   <div class="loy" id="loy">
     <button class="btn ghost" type="button" id="loyopen" aria-expanded="false" aria-controls="loypanel"><span data-en>🎁 Loyalty Program</span><span data-es>🎁 Programa de lealtad</span></button>
     <form class="panel" id="loypanel" tabindex="-1" hidden novalidate autocomplete="off">
-      <p class="friendly"><span data-en>Pay with a card? Tell us who you are and we'll say thanks. Elias will look your entry over himself and confirm it before you're signed up, so it may take a little while. Best right after you buy something: Elias matches your entry to that purchase.</span><span data-es>¿Pagas con tarjeta? Dinos quién eres y te daremos las gracias. Elias revisará tu registro personalmente y lo confirmará antes de inscribirte, así que puede tardar un poco.</span></p>
+      <p class="friendly"><span data-en>Pay with a card? Tell us who you are and we'll say thanks. Elias will look your entry over himself and confirm it before you're signed up, so it may take a little while. Best right after you buy something: Elias matches your entry to that purchase.</span><span data-es>¿Pagas con tarjeta? Dinos quién eres y te daremos las gracias. Elias revisará tu registro personalmente y lo confirmará antes de inscribirte, así que puede tardar un poco. Es mejor justo después de comprar algo: Elias relaciona tu registro con esa compra.</span></p>
       <div>
-        <label class="q" for="loyname"><span data-en>Preferred name</span><span data-es>Nombre preferido</span> <span class="opt"><span data-en>(doesn't have to be official)</span><span data-es>(no tiene que ser oficial)</span></span></label>
+        <label class="q" for="loyname"><span data-en>Name or nickname</span><span data-es>Nombre o apodo</span> <span class="opt"><span data-en>(doesn't have to be official)</span><span data-es>(no tiene que ser oficial)</span></span></label>
         <input type="text" id="loyname" maxlength="40" autocomplete="off" autocapitalize="words">
         <p class="err" id="loyname-err" hidden role="alert"><span data-en>Please add a name.</span><span data-es>Escribe un nombre.</span></p>
       </div>
@@ -146,7 +151,6 @@ body.es [data-es] { display: revert; }
     <div class="note ok" id="loythanks" hidden role="status" tabindex="-1">
       <h2><span data-en>Got it, thank you!</span><span data-es>¡Listo, gracias!</span></h2>
       <p style="margin:0 0 14px"><span data-en>Elias will confirm your entry. You're not signed up until he does.</span><span data-es>Elias confirmará tu registro. No estás inscrito hasta que lo haga.</span></p>
-      <p style="margin:0 0 10px"><span data-en>While you're here:</span><span data-es>Ya que estás aquí:</span></p>
       <a class="btn primary" href="https://g.page/r/Carqs9zpnYWQECE/review" target="_blank" rel="noopener" style="margin-bottom:0"><span data-en>⭐ Leave a Google review</span><span data-es>⭐ Deja una reseña en Google</span></a>
     </div>
   </div>
@@ -193,7 +197,7 @@ body.es [data-es] { display: revert; }
     <h2><span data-en>Thank you!</span><span data-es>¡Gracias!</span></h2>
     <p style="margin:0 0 14px" id="thanks-req"><span data-en>Thanks for sharing your snacking style! We read every note.</span><span data-es>¡Gracias por compartir tu estilo de snack! Leemos cada mensaje.</span></p>
     <p style="margin:0 0 14px" id="thanks-prob" hidden><span data-en>Thanks, we're on it.</span><span data-es>Gracias, ya nos encargamos.</span></p>
-    <button class="btn ghost" type="button" id="thanks-loy" style="margin-bottom:10px"><span data-en>🎁 Earn points: join the Loyalty Program</span><span data-es>🎁 Gana puntos: únete al Programa de lealtad</span></button>
+    <button class="btn ghost" type="button" id="thanks-loy" style="margin-bottom:10px"><span data-en>🎁 Join the Loyalty Program</span><span data-es>🎁 Únete al Programa de lealtad</span></button>
     <a class="btn primary" id="thanks-review" href="https://g.page/r/Carqs9zpnYWQECE/review" target="_blank" rel="noopener" style="margin-bottom:10px"><span data-en>⭐ Leave a Google review</span><span data-es>⭐ Deja una reseña en Google</span></a>
     
     <button class="btn ghost" type="button" id="again"><span data-en>Send another</span><span data-es>Enviar otro</span></button>
@@ -206,8 +210,52 @@ body.es [data-es] { display: revert; }
     <a class="btn ghost" href="mailto:info@glassfrontmarkets.com"><span data-en>✉️ Email me</span><span data-es>✉️ Mándame un correo</span></a>
     <a class="btn ghost" href="https://www.instagram.com/glassfrontmarkets/" target="_blank" rel="noopener"><span data-en>📸 Follow us on Instagram</span><span data-es>📸 Síguenos en Instagram</span></a>
   </div>
+  <div class="loy bible" id="bible">
+    <button class="btn ghost" type="button" id="bibleopen" aria-expanded="false" aria-controls="biblepanel"><span data-en>📖 Want a free Bible?</span><span data-es>📖 ¿Quieres una Biblia gratis?</span></button>
+    <form class="panel" id="biblepanel" tabindex="-1" hidden novalidate autocomplete="off">
+      <p class="friendly"><span data-en>We'd love to give you a free Bible. No cost, no strings.</span><span data-es>Con gusto te regalamos una Biblia. Sin costo, sin condiciones.</span></p>
+      <p class="err" id="biblehow-err" hidden role="alert"></p>
+      <div id="biblephonebox">
+        <label class="q" for="biblephone"><span data-en>Phone number</span><span data-es>Número de teléfono</span></label>
+        <input type="tel" id="biblephone" inputmode="tel" autocomplete="tel">
+        <p class="err" id="biblephone-err" hidden role="alert"><span data-en>Please add a phone number (10 digits).</span><span data-es>Escribe un número de teléfono (10 dígitos).</span></p>
+      </div>
+      <div>
+        <label class="q" for="biblename"><span data-en>First name</span><span data-es>Nombre</span> <span class="opt"><span data-en>(helps us find you)</span><span data-es>(nos ayuda a encontrarte)</span></span></label>
+        <input type="text" id="biblename" maxlength="40" autocomplete="off" autocapitalize="words">
+      </div>
+      <fieldset class="chips" id="biblelang">
+        <legend class="q"><span data-en>Which Bible?</span><span data-es>¿Qué Biblia?</span></legend>
+        <input type="radio" id="bl1" name="biblelang" value="English">
+        <label for="bl1"><span data-en>English</span><span data-es>En inglés</span></label>
+        <input type="radio" id="bl2" name="biblelang" value="Spanish">
+        <label for="bl2"><span data-en>Spanish (Español)</span><span data-es>En español</span></label>
+        <p class="err" id="biblelang-err" hidden role="alert"><span data-en>Please pick one.</span><span data-es>Elige una opción.</span></p>
+      </fieldset>
+      <fieldset class="chips" id="bibleoptin">
+        <legend class="q"><span data-en>Stay in touch by email?</span><span data-es>¿Seguimos en contacto por correo?</span> <span class="opt"><span data-en>(optional)</span><span data-es>(opcional)</span></span></legend>
+        <input type="checkbox" id="bo1" name="bibleopt" value="encouragement">
+        <label for="bo1"><span data-en>Encouragement messages</span><span data-es>Mensajes de ánimo</span></label>
+        <input type="checkbox" id="bo2" name="bibleopt" value="updates">
+        <label for="bo2"><span data-en>Updates: links and PDFs</span><span data-es>Novedades: enlaces y PDF</span></label>
+        <div id="bibleemailbox" hidden>
+          <label class="q" for="bibleemail"><span data-en>Email</span><span data-es>Correo electrónico</span></label>
+          <input type="email" id="bibleemail" inputmode="email" autocomplete="email" maxlength="120">
+          <p class="err" id="bibleemail-err" hidden role="alert"><span data-en>Please add your email.</span><span data-es>Escribe tu correo.</span></p>
+        </div>
+        <p class="hint2"><span data-en>Email only, one person at a time, never a mass list. Every email has a way out: reply STOP or "unsubscribe" and we stop.</span><span data-es>Solo por correo, uno a la vez, nunca envíos masivos. Cada correo trae cómo salir: responde STOP o "cancelar" y paramos.</span></p>
+      </fieldset>
+      <div class="note bad" id="biblebad" hidden role="alert"><span data-en>That didn't send. Please try again, or call 303-335-0805.</span><span data-es>No se envió. Inténtalo otra vez o llama al 303-335-0805.</span></div>
+      <button class="btn primary big" type="submit" id="biblesend"><span data-en>Send</span><span data-es>Enviar</span></button>
+    </form>
+    <div class="note ok" id="biblethanks" hidden role="status" tabindex="-1">
+      <h2><span data-en>Thank you!</span><span data-es>¡Gracias!</span></h2>
+      <p style="margin:0" id="biblethanks-text"><span data-en>We'll write you soon to give you your free Bible.</span><span data-es>Pronto te escribimos para darte tu Biblia gratis.</span></p>
+
+    </div>
+  </div>
   <div class="rule"></div>
-  <small>Locally Owned ◆ Tap or Cash ◆ Smart Restocking<br>GlassFront Markets · <a href="../../">glassfrontmarkets.com</a></small>
+  <small>Locally Owned ◆ Tap or Cash ◆ Smart Restocking<br>GlassFront Markets · <a href="../../">glassfrontmarkets.com</a><br><a class="privlink" href="../../privacy/"><span data-en>Privacy</span><span data-es>Privacidad</span></a></small>
 </main>
 <script>
 (function () {
@@ -225,12 +273,13 @@ body.es [data-es] { display: revert; }
   var form = document.getElementById("ask"), more = document.getElementById("more"), cats = document.getElementById("cats");
   var send = document.getElementById("send"), bad = document.getElementById("bad"), thanks = document.getElementById("thanks");
   var REQUEST = "Request / Pedido";
+  var MACHINE0 = document.getElementById("machine").value;
   function pick() {
     var k = form.querySelector('input[name="entry.733703616"]:checked');
     if (!k) return;
     var isReq = k.value === REQUEST;
     more.hidden = false;
-    cats.hidden = !isReq; cats.disabled = !isReq;   /* a problem report sends no category */
+    cats.hidden = !isReq; cats.disabled = !isReq;
     document.getElementById("msg-en").textContent = isReq ? "Which item? Tell us more" : "What's wrong?";
     document.getElementById("msg-es").textContent = isReq ? "¿Qué producto? Cuéntanos más" : "¿Qué no funciona?";
   }
@@ -240,7 +289,7 @@ body.es [data-es] { display: revert; }
     ev.preventDefault();
     if (!form.querySelector('input[name="entry.733703616"]:checked')) return;
     send.disabled = true; bad.hidden = true;
-    var where = document.getElementById("where");   /* /card only: which machine or place, if they say */
+    var where = document.getElementById("where");
     if (where) document.getElementById("machine").value = "Business card" + (where.value.trim() ? ": " + where.value.trim() : "");
     var body = new URLSearchParams(new FormData(form));
     var ctl = window.AbortController ? new AbortController() : null;
@@ -249,44 +298,56 @@ body.es [data-es] { display: revert; }
       .then(function () {
         var kk = form.querySelector('input[name="entry.733703616"]:checked'), prob = !!(kk && kk.value.indexOf("Problem") === 0);
         document.getElementById("thanks-req").hidden = prob; document.getElementById("thanks-prob").hidden = !prob;
-        /* Elias 11-19 23:1x: every happy thank-you gets a next step, except a machine problem (no review ask, no points nudge). */
         document.getElementById("thanks-review").hidden = prob;
         document.getElementById("thanks-loy").hidden = prob || loyDone();
-        document.getElementById("loythanks").hidden = true;   /* thank-yous never stack */
+        if (!prob) { document.getElementById("loy").hidden = true; document.getElementById("review-top").style.display = "none"; }
+        document.getElementById("loythanks").hidden = true; bibleHide();
+        form.reset(); more.hidden = true; document.getElementById("machine").value = MACHINE0;
         form.hidden = true; thanks.hidden = false; thanks.focus();
       })
       .catch(function () { bad.hidden = false; })
       .then(function () { if (timer) clearTimeout(timer); send.disabled = false; });
   });
 
-  /* v5 (11-19): Loyalty Program bar. Exactly 4 digits, never more; entry waits for Elias's Card Id check. */
   var LOYALTY_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSekFhEJcHED2ex-7IjYdUgV7VUyA5AVYMCfQlZhcb1g9b502A/formResponse", LOYALTY_FIELDS = {"name": "entry.1371217746", "last4": "entry.509868005", "card": "entry.2037776908", "machine": "entry.494524363", "recent": "entry.849647911", "phone": "entry.194155032", "optin": "entry.1249932599"}, LOYALTY_TEST = /[?&]loyaltytest=1/.test(location.search);
-  var TESTMODE = /[?&]test=1(&|$)/.test(location.search);   /* ?test=1: no form leaves the page, thank-you shows as if sent, nothing remembered */
+  var TESTMODE = /[?&]test=1(&|$)/.test(location.search);
   var loyBtn = document.getElementById("loyopen"), loyForm = document.getElementById("loypanel");
   var loy4 = document.getElementById("loy4"), loyName = document.getElementById("loyname");
-  function loyDone() { try { return localStorage.getItem("gfm_loy") === "1"; } catch (e) { return false; } }
-  document.getElementById("thanks-loy").onclick = function () {   /* closes the thank-you, opens the loyalty panel */
-    document.getElementById("thanks").hidden = true; document.getElementById("ask").hidden = false;
+  function loyDone() { if (TESTMODE) return false; try { return localStorage.getItem("gfm_loy") === "1"; } catch (e) { return false; } }
+  function asksBack() { document.getElementById("loy").hidden = false; if (!loyBtn.hidden) document.getElementById("review-top").style.display = "flex"; }
+  document.getElementById("thanks-loy").onclick = function () {
+    document.getElementById("thanks").hidden = true; document.getElementById("ask").hidden = false; asksBack();
     if (loyForm.hidden) loyBtn.click();
     loyBtn.scrollIntoView({ block: "start" });
   };
   loyBtn.onclick = function () {
     var open = loyForm.hidden; loyForm.hidden = !open; loyBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) loyForm.focus();   /* the panel itself, never a text box: a box would pop the phone keyboard before anyone asked (Elias 11-20 01:1x) */
+    if (open) loyForm.focus();
   };
-  /* When a customer taps a text box, keep it in view above the keyboard (Android Chrome and iOS Safari). */
   function showBox(el) { try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { el.scrollIntoView(); } }
   document.addEventListener("focusin", function (ev) {
     var el = ev.target;
     if (!el || !/^(INPUT|TEXTAREA)$/.test(el.tagName) || el.type === "radio" || el.type === "checkbox" || !el.form) return;
-    setTimeout(function () { showBox(el); }, 300);   /* the keyboard is still sliding up */
+    setTimeout(function () { showBox(el); }, 300);
     if (window.visualViewport) { var once = function () { window.visualViewport.removeEventListener("resize", once); if (document.activeElement === el) showBox(el); }; window.visualViewport.addEventListener("resize", once); }
   });
-  function only4(v) { return v.replace(/\D/g, "").slice(0, 4); }   /* digits only, 4 max */
-  loy4.addEventListener("input", function () { var c = only4(loy4.value); if (c !== loy4.value) loy4.value = c; });
-  loy4.addEventListener("paste", function (ev) { ev.preventDefault(); });   /* a pasted full card number is dropped whole, never trimmed to the wrong 4 */
-  /* THE STUB: the one place that saves an entry. Where entries go is Elias's call (customer data). Until LOYALTY_ENDPOINT
-     is set it saves NOTHING and says so; ?loyaltytest=1 pretends success for a local walk. Entry = name, last4, card, machine, lang. */
+  function only4(v) { return v.replace(/\D/g, ""); }
+  function guard4(el, errId) {
+    var over = 0;
+    function tooLong() { el.value = ""; over = Date.now(); var er = document.getElementById(errId); if (er) er.hidden = false; }
+    el.addEventListener("beforeinput", function (ev) {
+      if (!ev.inputType || ev.inputType.indexOf("insert") !== 0 || ev.data == null) return;
+      if (Date.now() - over < 1500) { ev.preventDefault(); over = Date.now(); return; }
+      var s = el.selectionStart, f = el.selectionEnd, v = el.value;
+      if (only4(s == null ? v + ev.data : v.slice(0, s) + ev.data + v.slice(f)).length > 4) { ev.preventDefault(); tooLong(); }
+    });
+    el.addEventListener("input", function () {
+      var c = only4(el.value); if (c.length > 4) { tooLong(); return; } if (c !== el.value) el.value = c;
+      if (c.length === 4) { var er = document.getElementById(errId); if (er) er.hidden = true; }
+    });
+    el.addEventListener("paste", function (ev) { ev.preventDefault(); });
+  }
+  guard4(loy4, "loy4-err");
   function loyalty_save(entry) {
     if (TESTMODE) return Promise.resolve();
     if (LOYALTY_ENDPOINT) {
@@ -308,12 +369,57 @@ body.es [data-es] { display: revert; }
     var mach = document.getElementById("machine").value;
     var where = document.getElementById("where"); if (where && where.value.trim()) mach = "Business card: " + where.value.trim();
     loyalty_save({ name: name, last4: d, card: card.value, machine: mach, phone: phone, optin: (document.getElementById("loyoptbox").checked ? document.getElementById("loyoptbox").value : ""), recent: (loyForm.querySelector('input[name="loyrecent"]:checked') || { value: "" }).value, lang: document.body.classList.contains("es") ? "es" : "en" })
-      .then(function () { if (!TESTMODE) { try { localStorage.setItem("gfm_loy", "1"); } catch (e) {} } thanks.hidden = true; loyForm.hidden = true; var t = document.getElementById("loythanks"); t.hidden = false; t.focus(); loyBtn.hidden = true; document.getElementById("review-top").style.display = "none"; })
+      .then(function () { if (!TESTMODE) { try { localStorage.setItem("gfm_loy", "1"); } catch (e) {} } thanks.hidden = true; loyForm.hidden = true; loyForm.reset(); Array.prototype.forEach.call(loyForm.querySelectorAll(".err"), function (x) { x.hidden = true; }); var t = document.getElementById("loythanks"); t.hidden = false; t.focus(); loyBtn.hidden = true; document.getElementById("review-top").style.display = "none"; form.reset(); more.hidden = true; form.hidden = false; bibleHide(); })
       .catch(function () { document.getElementById("loybad").hidden = false; })
       .then(function () { b.disabled = false; });
   });
+
+
+  var BIBLE_URL = "", BIBLE_MARK = "FREE BIBLE REQUEST", BIBLE_PICKUP = false;
+  var bibBtn = document.getElementById("bibleopen"), bibForm = document.getElementById("biblepanel"), bibThanks = document.getElementById("biblethanks");
+  function bibleClear() { bibForm.reset(); biblePick(); var eb = document.getElementById("bibleemailbox"); if (eb) eb.hidden = true; var bd = document.getElementById("biblebad"); if (bd) bd.hidden = true; Array.prototype.forEach.call(bibForm.querySelectorAll(".err"), function (x) { x.hidden = true; }); }
+  function bibleHide() { if (bibBtn) { bibleClear(); bibForm.hidden = true; bibThanks.hidden = true; bibBtn.hidden = false; bibBtn.setAttribute("aria-expanded", "false"); } }
+  function bibleMode() { if (!BIBLE_PICKUP) return "text"; var r = bibForm.querySelector('input[name="biblehow"]:checked'); return r ? r.value : ""; }
+  var bibEmail = document.getElementById("bibleemail");
+  function bibleOpts() { return Array.prototype.map.call(document.querySelectorAll('input[name="bibleopt"]:checked'), function (c) { return c.value; }); }
+  function biblePick() { document.getElementById("biblephonebox").hidden = bibleMode() !== "text"; }
+  if (bibBtn) {
+    bibBtn.onclick = function () {
+      var open = bibForm.hidden; bibForm.hidden = !open; bibBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) { thanks.hidden = true; document.getElementById("loythanks").hidden = true; bibThanks.hidden = true; form.reset(); more.hidden = true; form.hidden = false; asksBack(); bibForm.focus(); }
+    };
+    Array.prototype.forEach.call(bibForm.querySelectorAll('input[name="biblehow"]'), function (r) { r.addEventListener("change", biblePick); });
+    biblePick();
+    Array.prototype.forEach.call(bibForm.querySelectorAll('input[name="bibleopt"]'), function (r) { r.addEventListener("change", function () { document.getElementById("bibleemailbox").hidden = !bibleOpts().length; }); });
+    bibForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var how = bibleMode(), name = document.getElementById("biblename").value.trim(), phone = document.getElementById("biblephone").value.trim();
+      var okHow = !!how, okPhone = how !== "text" || phone.replace(/\D/g, "").length >= 10;
+      document.getElementById("biblehow-err").hidden = okHow; document.getElementById("biblephone-err").hidden = okPhone;
+      var bl = bibForm.querySelector('input[name="biblelang"]:checked'), okLang = !!bl;
+      document.getElementById("biblelang-err").hidden = okLang;
+      var opts = bibleOpts(), email = bibEmail ? bibEmail.value.trim() : "", okEmail = !opts.length || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+      if (bibEmail) document.getElementById("bibleemail-err").hidden = okEmail;
+      if (!(okHow && okPhone && okLang && okEmail)) return;
+      var bb = document.getElementById("biblesend"); bb.disabled = true; document.getElementById("biblebad").hidden = true;
+      var lang = document.body.classList.contains("es") ? "es" : "en";
+      var o = {};
+      o["entry.733703616"] = REQUEST;
+      o["entry.1648541527"] = document.getElementById("machine").value;
+      o["entry.1256768243"] = BIBLE_MARK + " | " + "text me to arrange" + " | name: " + (name || "-") + " | phone: " + (how === "text" ? phone : "-") + " | lang: " + lang + " | bible: " + bl.value + (opts.length ? " | email opt-in: " + opts.join("+") + " | email: " + email + " | consent: " + new Date().toISOString() : "");
+      o["entry.1840015842"] = how === "text" ? phone : name;
+      (TESTMODE ? Promise.resolve() : fetch(form.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(o) }))
+        .then(function () {
+          thanks.hidden = true; document.getElementById("loythanks").hidden = true; bibForm.hidden = true; bibleClear();
+          document.getElementById("biblethanks-text").hidden = how !== "text"; var bp = document.getElementById("biblethanks-pick"); if (bp) bp.hidden = how !== "pickup";
+          bibThanks.hidden = false; bibThanks.focus();
+        })
+        .catch(function () { document.getElementById("biblebad").hidden = false; })
+        .then(function () { bb.disabled = false; });
+    });
+  }
   document.getElementById("again").onclick = function () {
-    form.reset(); more.hidden = true; thanks.hidden = true; form.hidden = false; window.scrollTo(0, 0);
+    form.reset(); more.hidden = true; thanks.hidden = true; bibleHide(); form.hidden = false; asksBack(); window.scrollTo(0, 0);
   };
 })();
 </script>

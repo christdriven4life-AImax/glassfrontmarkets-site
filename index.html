@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="only light">   <!-- 10-16 walk: a browser's forced dark mode turned the hero text pale on the white gradient; the page is light by design -->
-<title>GlassFront Markets | Smart Markets, Vending Combos and Coolers in the Denver metro</title>
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#005d9e">
+<title>GlassFront Markets | Smart Markets and Coolers, Denver Metro</title>
 <meta name="description" content="No cost to your business. Smart Markets, Vending Combos and Coolers for Denver-metro workplaces, placed, stocked and serviced by the owner. Tap, card or cash.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GlassFront Markets">
@@ -17,10 +18,11 @@
 <link rel="canonical" href="https://glassfrontmarkets.com/">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261016e">
+<link rel="stylesheet" href="assets/style.css?v=20261204a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,14 +41,71 @@
   "priceRange": "Free placement"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing. The market, the stocking and the service are ours. Your employees pay for what they buy, and the market is an amenity you give them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What goes in the market?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A first mix based on places like yours, then whatever your employees actually buy. They can scan the QR code on the front and ask for what they want. We adjust on the next restock."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often is it restocked?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The market reports its sales to us live. We restock before it runs low, and a busy market sees us more often. You never have to call to say it is empty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do people pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tap a card or a phone, swipe a card, or use cash. Every market on our route takes all three."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if something breaks or a purchase fails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Scan the QR code on the front or call the number on it. It reaches the owner, you get a same-day reply, and we fix our own machines."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "We already have a machine from another company.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If it is old, has no card reader, or sits empty, call us. Vending repair is part of what we do. We will look at the space and talk honestly about fixing it or replacing it."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="wrap top">
   <a class="mark" href="./"><img src="assets/wordmark.webp" width="433" height="78" alt="GlassFront"> <span>MARKETS</span></a>
   <nav><a href="#machines">Markets</a><a href="#how">How it works</a><a href="#where">Where</a><a href="#faq">Questions</a><a class="btn primary small" href="#request">Request a market</a></nav>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="hero2">
     <div class="wrap hero2-grid">
       <figure class="hero2-photo">
@@ -138,10 +197,10 @@
     <div class="wrap fit-grid">
       <div>
         <h2>Is a market a match for your space?</h2>
-        <p>We place markets where there is a demand to serve: 24/7, 8 days a week, a convenience you can count on, with amenities that meet your employees' needs. When we walk your space we look for three things:</p>
+        <p>We place markets where there is a demand to serve: a convenience you can count on, with amenities that meet your employees' needs. When we walk your space we look for three things:</p>
         <ul class="fit-list">
           <li><b>Demand is key.</b> Large companies and small workforces have a need that sometimes goes unseen. The right market gives busy employees a place to energize and refresh without leaving the building, and that keeps them safe.</li>
-          <li><b>24/7, 8 days a week.</b> Long days, grueling shifts, overnights and weekends: employees need cold drinks to stay hydrated and snacks to keep their energy up on the move. A well-known market with fresh snacks keeps your business running smoothly and morale high.</li>
+          <li><b>Odd hours.</b> Long days, grueling shifts, overnights and weekends: employees need cold drinks to stay hydrated and snacks to keep their energy up on the move. A well-known market with fresh snacks keeps your business running smoothly and morale high.</li>
           <li><b>Quick access.</b> Break rooms, hallways, waiting areas, office corners, tight spots. Almost any space can become a refreshment center or a GlassFront Market.</li>
         </ul>
         <p>Our excellence in service is what keeps our clients happy. Not sure about your space? <a href="#request">Send the form</a> and we will tell you straight.</p>
@@ -209,11 +268,12 @@
       <div class="person">
         <h3>Elias</h3>
         <div class="role">The one who stocks your market</div>
-        <p>GlassFront Markets is owner-operated and has served Denver-metro workplaces since 2021. I walk the space, schedule the install, and stock it fresh with a variety of popular snacks and drinks. The name is the promise: a clean look at what's inside, and a clear look at the future of convenience at work. For any space that wants to give its employees a real amenity, GlassFront Markets is the clear solution.</p>
+        <p>GlassFront Markets is owner-operated and has served Denver-metro workplaces since 2020. I walk the space, schedule the install, and stock it fresh with a variety of popular snacks and drinks. The name is the promise: a clean look at what's inside, and a clear look at the future of convenience at work. For any space that wants to give its employees a real amenity, GlassFront Markets is the clear solution.</p>
         <ul>
           <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:info@glassfrontmarkets.com">info@glassfrontmarkets.com</a></li>
           <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+13033350805">303-335-0805</a></li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Elias's phone: Monday to Friday, 8 to 5. The markets run around the clock.</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><a href="sms:+13033350805">Text 303-335-0805</a></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Elias's phone: Monday to Friday, 8 AM to 5 PM, closed Saturday and Sunday.</span></li>
         </ul>
         <div class="buttons" style="margin-top:18px"><a class="btn ghost" href="card/elias.vcf">Save my contact</a></div>
       </div>
@@ -221,7 +281,7 @@
         <h2>Want a market at your location?</h2>
         <p>Tell us a little about your space and we'll take it from there. The owner reads every request the day it comes in.</p>
         <button type="button" class="btn primary" data-request>Request a market</button>
-        <p class="request-alt">Or call <a href="tel:+13033350805">303-335-0805</a>, or <a class="mail-alt" href="mailto:info@glassfrontmarkets.com?subject=Market%20request%20for%20my%20location&amp;body=Business%20name%3A%0AAddress%3A%0AContact%20name%2C%20phone%20or%20email%3A%0AAbout%20how%20many%20employees%20on%20site%20each%20day%3A%0AHours%20of%20operation%3A%0ASnacks%2C%20drinks%2C%20or%20both%3A%0AAnything%20you%20would%20like%20in%20it%3A%0AHow%20did%20you%20hear%20about%20us%3A%0A">email us the details</a>.</p>
+        <p class="request-alt">Or call <a href="tel:+13033350805">303-335-0805</a>, <a href="sms:+13033350805">text it</a>, or <a class="mail-alt" href="mailto:info@glassfrontmarkets.com?subject=Market%20request%20for%20my%20location&amp;body=Business%20name%3A%0AAddress%3A%0AContact%20name%2C%20phone%20or%20email%3A%0AAbout%20how%20many%20employees%20on%20site%20each%20day%3A%0AHours%20of%20operation%3A%0ASnacks%2C%20drinks%2C%20or%20both%3A%0AAnything%20you%20would%20like%20in%20it%3A%0AHow%20did%20you%20hear%20about%20us%3A%0A">email us the details</a>.</p>
       </div>
     </div>
   </section>
@@ -231,15 +291,12 @@
   <p>© 2026 GlassFront Markets, LLC · Denver metro, Colorado</p>
   <p class="footer-ig">See fresh restocks and new spots: <a href="https://www.instagram.com/glassfrontmarkets/" rel="noopener">@glassfrontmarkets on Instagram</a>.</p>
   <p class="footer-review">Do we serve your location? <a href="https://g.page/r/Carqs9zpnYWQECE/review" rel="noopener">Leave a Google review</a>.</p>
+  <p class="footer-privacy"><a href="/privacy/">Privacy</a></p>
 </footer>
-<!-- phones only (the nav is hidden under 900px): Call + Request always one thumb away (council should-fix, 10-16) -->
 <div class="stickybar" aria-label="Call or request a market">
   <a class="btn ghost" href="tel:+13033350805"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call</a>
   <a class="btn primary" href="#request">Request a market</a>
 </div>
-<!-- Request popup (Elias 10-16: yes). Posts to the live sticker form, so HQ's qr_requests watcher pushes it to Elias's
-     phone within a minute: kind Request, machine "Website request", the answers in the message. Same form IDs as
-     tools/machine_pages.py FORM; change both together. -->
 <dialog id="reqdlg" aria-labelledby="reqdlg-h">
   <form id="reqform" method="dialog" novalidate>
     <button type="button" class="x" data-close aria-label="Close">×</button>
@@ -273,7 +330,7 @@
 <script>
 (function () {
   var d = document.getElementById("reqdlg"), f = document.getElementById("reqform");
-  if (!d || typeof d.showModal !== "function") return;   /* old browsers: the links still scroll to the box + email */
+  if (!d || typeof d.showModal !== "function") return;
   var ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSeeZveoGx3q3Fksyh367MSqCNitjR4zLjzih0BcO07PlFBfcA/formResponse";
   function open(ev) { if (ev) ev.preventDefault(); d.showModal(); var b = f.querySelector("input"); if (b && !f.hidden) b.focus(); }
   Array.prototype.forEach.call(document.querySelectorAll('[data-request], a[href="#request"]'), function (a) { a.addEventListener("click", open); });

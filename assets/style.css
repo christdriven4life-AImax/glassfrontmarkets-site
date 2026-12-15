@@ -87,7 +87,7 @@ h2 { font: 400 clamp(28px, 3.4vw, 38px)/1.2 var(--serif); color: var(--navy); ma
 .person li svg { width: 19px; height: 19px; color: var(--accent); flex: none; }
 .person a { color: var(--ink); text-decoration: none; }
 .request { background: var(--navy-deep); color: #fff; border-radius: 16px; padding: 28px; }
-.request h2 { font: 400 26px var(--serif); margin: 0 0 8px; }
+.request h2 { font: 400 26px var(--serif); color: #fff; margin: 0 0 8px; }
 .request p { color: #cfe3f5; margin: 0 0 18px; }
 .request .btn.primary { background: #fff; color: var(--navy-deep); border-color: #fff; }
 
@@ -281,3 +281,8 @@ footer p { margin: 4px 0; }
 #reqdlg .btn { justify-content: center; border: 0; cursor: pointer; }
 .request button.btn { border: 0; cursor: pointer; }
 .request-alt .mail-alt { color: #fff; }
+
+/* skip link: hidden until a keyboard user tabs to it (12-04) */
+.skip { position: absolute; left: 8px; top: -60px; z-index: 50; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 8px; }
+main:focus { outline: none; }
